@@ -10,11 +10,17 @@ import SwiftUI
 @main
 struct MirrorApp: App {
     let persistenceController = PersistenceController.shared
-
+    
+    let imageSaver = ImageToLocalGalerySaver()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            ContentView(photoEditorView: { image, dismiss  in
+                PhotoEditorSwiftUIView(image: image, imageSaveInteractor: self.imageSaver) { result in
+                    dismiss(result)
+                }
+            })
+            .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }
 }

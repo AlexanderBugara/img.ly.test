@@ -13,7 +13,8 @@ struct ContentView: View {
     @State private var image: UIImage? = nil
     @State private var editimage: UIImage? = nil
     @State private var showPhotoEditor: Bool = false
-
+    let photoEditorView: (UIImage, _ dissmiss: @escaping (Result<UIImage?, Error>) -> Void) -> PhotoEditorSwiftUIView
+    
     var body: some View {
         VStack(spacing: 20) {
             if let image = image {
@@ -37,7 +38,7 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showPhotoEditor) {
             if let image = image {
-                PhotoEditorSwiftUIView(image: image) { result in
+                photoEditorView(image) { result in
                     switch result {
                     case let .success(image):
                         self.editimage = image
@@ -56,10 +57,3 @@ struct ContentView: View {
         }
     }
 }
-
-private let itemFormatter: DateFormatter = {
-    let formatter = DateFormatter()
-    formatter.dateStyle = .short
-    formatter.timeStyle = .medium
-    return formatter
-}()
