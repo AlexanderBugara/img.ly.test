@@ -25,6 +25,7 @@
 		C8E77EF12E36910900004C03 /* ImageStateCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF02E36910900004C03 /* ImageStateCache.swift */; };
 		C8E77EF32E36957C00004C03 /* ImageEntity+New.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF22E36957C00004C03 /* ImageEntity+New.swift */; };
 		C8E77EF52E36988E00004C03 /* LocalImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF42E36988E00004C03 /* LocalImageLoader.swift */; };
+		C8E77EF82E369BC700004C03 /* SaveImageCacheStateDecorator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF72E369BC700004C03 /* SaveImageCacheStateDecorator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,6 +66,7 @@
 		C8E77EF02E36910900004C03 /* ImageStateCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStateCache.swift; sourceTree = "<group>"; };
 		C8E77EF22E36957C00004C03 /* ImageEntity+New.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImageEntity+New.swift"; sourceTree = "<group>"; };
 		C8E77EF42E36988E00004C03 /* LocalImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalImageLoader.swift; sourceTree = "<group>"; };
+		C8E77EF72E369BC700004C03 /* SaveImageCacheStateDecorator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveImageCacheStateDecorator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +118,7 @@
 		C8A811282E36215B0066E0E5 /* Mirror */ = {
 			isa = PBXGroup;
 			children = (
+				C8E77EF62E369B8E00004C03 /* Decorators */,
 				C8E6F51A2E36848C00A5015A /* Cache */,
 				C8E6F5192E36842600A5015A /* UI */,
 				C8E6F5162E36818500A5015A /* Domain */,
@@ -197,6 +200,14 @@
 				C8E77EF22E36957C00004C03 /* ImageEntity+New.swift */,
 			);
 			path = Infrastructure;
+			sourceTree = "<group>";
+		};
+		C8E77EF62E369B8E00004C03 /* Decorators */ = {
+			isa = PBXGroup;
+			children = (
+				C8E77EF72E369BC700004C03 /* SaveImageCacheStateDecorator.swift */,
+			);
+			path = Decorators;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -338,6 +349,7 @@
 				C8A811332E36215C0066E0E5 /* Storage.swift in Sources */,
 				C8E6F5152E36816800A5015A /* ImageToLocalGalerySaver.swift in Sources */,
 				C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */,
+				C8E77EF82E369BC700004C03 /* SaveImageCacheStateDecorator.swift in Sources */,
 				C8E77EF12E36910900004C03 /* ImageStateCache.swift in Sources */,
 				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
 				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,

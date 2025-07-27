@@ -9,6 +9,8 @@ import SwiftUI
 import PhotoEditorSDK
 import ImglyKit
 
+
+
 struct PhotoEditorSwiftUIView: View {
     let image: UIImage
     let imageSaveInteractor: ImageCache
@@ -17,13 +19,19 @@ struct PhotoEditorSwiftUIView: View {
     var body: some View {
         PhotoEditor(photo: Photo(image: image))
             .onDidSave { result in
+                
+                let serialized = result.task.model.serialized(
+                    with: result.task.photo,
+                    includeImageData: false,
+                    assetCatalog: AssetCatalog())
+                
                 imageSaveInteractor.save(
-                    image: MirrorImage(data: result.output.data)
+                    image: MirrorImage(image: result.output.data, stage: serialized)
                 ) { savingResult in
                     switch savingResult {
                     case .success:
                         dismissAction(
-                            .success(try? UIImage.tryMake(
+                            .success(UIImage(
                                 data: result.output.data)))
                     case let .failure(error): break
                     }
@@ -36,15 +44,5 @@ struct PhotoEditorSwiftUIView: View {
                 dismissAction(.failure(error))
             }
             .ignoresSafeArea()
-    }
-}
-extension UIImage {
-    struct InvalidImageData: Error {}
-
-    static func tryMake(data: Data) throws -> UIImage {
-        guard let image = UIImage(data: data) else {
-            throw InvalidImageData()
-        }
-        return image
     }
 }

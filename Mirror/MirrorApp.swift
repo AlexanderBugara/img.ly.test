@@ -10,6 +10,7 @@ import SwiftUI
 @main
 struct MirrorApp: App {
     let imageSaver = ImageToLocalGalerySaver()
+    lazy var imageStateCacher = LocalImageLoader(storage: storage)
     let storage = Storage()
     
     var body: some Scene {

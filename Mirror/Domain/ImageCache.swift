@@ -13,7 +13,8 @@ enum ImageSavingError: Error {
 }
 
 struct MirrorImage {
-    let data: Data
+    let image: Data
+    let stage: Data?
 }
 
 protocol ImageCache {
