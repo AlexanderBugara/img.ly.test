@@ -18,7 +18,7 @@
 		C8A8114C2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8114B2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift */; };
 		C8E6F50D2E36287A00A5015A /* PhotoEditorSDK in Frameworks */ = {isa = PBXBuildFile; productRef = C8E6F50C2E36287A00A5015A /* PhotoEditorSDK */; };
 		C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F50E2E362C4300A5015A /* ImagePicker.swift */; };
-		C8E6F5112E362FFB00A5015A /* CESDKCropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F5102E362FFB00A5015A /* CESDKCropView.swift */; };
+		C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F5102E362FFB00A5015A /* PhotoEditorSwiftUIView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,7 +52,7 @@
 		C8A811492E36215D0066E0E5 /* MirrorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorUITests.swift; sourceTree = "<group>"; };
 		C8A8114B2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		C8E6F50E2E362C4300A5015A /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
-		C8E6F5102E362FFB00A5015A /* CESDKCropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CESDKCropView.swift; sourceTree = "<group>"; };
+		C8E6F5102E362FFB00A5015A /* PhotoEditorSwiftUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditorSwiftUIView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -111,7 +111,7 @@
 				C8A811342E36215C0066E0E5 /* Mirror.xcdatamodeld */,
 				C8A8112F2E36215C0066E0E5 /* Preview Content */,
 				C8E6F50E2E362C4300A5015A /* ImagePicker.swift */,
-				C8E6F5102E362FFB00A5015A /* CESDKCropView.swift */,
+				C8E6F5102E362FFB00A5015A /* PhotoEditorSwiftUIView.swift */,
 			);
 			path = Mirror;
 			sourceTree = "<group>";
@@ -280,7 +280,7 @@
 				C8A811332E36215C0066E0E5 /* Persistence.swift in Sources */,
 				C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */,
 				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
-				C8E6F5112E362FFB00A5015A /* CESDKCropView.swift in Sources */,
+				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,
 				C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */,
 				C8A8112A2E36215B0066E0E5 /* MirrorApp.swift in Sources */,
 			);

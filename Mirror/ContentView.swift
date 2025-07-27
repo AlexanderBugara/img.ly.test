@@ -10,7 +10,9 @@ import CoreData
 
 struct ContentView: View {
     @State private var showImagePicker = false
-    @State private var image: UIImage?
+    @State private var image: UIImage? = nil
+    @State private var editimage: UIImage? = nil
+    @State private var showPhotoEditor: Bool = false
 
     var body: some View {
         VStack(spacing: 20) {
@@ -33,6 +35,25 @@ struct ContentView: View {
         .sheet(isPresented: $showImagePicker) {
             ImagePicker(selectedImage: $image)
         }
+        .sheet(isPresented: $showPhotoEditor) {
+            if let image = image {
+                PhotoEditorSwiftUIView(image: image) { result in
+                    switch result {
+                    case let .success(image):
+                        self.editimage = image
+                        self.image = image
+                    case let .failure(error):
+                        break
+                    }
+                    showPhotoEditor = false
+                }
+            }
+        }
+        .onChange(of: image) { newImage in
+            if newImage != nil && newImage != editimage {
+                showPhotoEditor = true
+            }
+        }
     }
 }
 
@@ -42,7 +63,3 @@ private let itemFormatter: DateFormatter = {
     formatter.timeStyle = .medium
     return formatter
 }()
-
-#Preview {
-    ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
-}
