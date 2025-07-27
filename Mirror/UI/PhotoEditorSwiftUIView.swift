@@ -11,14 +11,14 @@ import ImglyKit
 
 struct PhotoEditorSwiftUIView: View {
     let image: UIImage
-    let imageSaveInteractor: ImageSaving
+    let imageSaveInteractor: ImageCache
     let dismissAction: ((Result<UIImage?, Error>) -> Void)
     
     var body: some View {
         PhotoEditor(photo: Photo(image: image))
             .onDidSave { result in
                 imageSaveInteractor.save(
-                    data: result.output.data
+                    image: MirrorImage(data: result.output.data)
                 ) { savingResult in
                     switch savingResult {
                     case .success:

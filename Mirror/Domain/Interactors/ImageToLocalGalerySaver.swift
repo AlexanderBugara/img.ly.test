@@ -8,30 +8,41 @@
 import Foundation
 import Photos
 #if targetEnvironment(simulator)
-struct ImageToLocalGalerySaver: ImageSaving {
-    func save(data: Data, completion: @escaping (Result<Void, ImageSavingError>) -> Void) {
-        completion(.success(()))
+struct ImageToLocalGalerySaver: ImageCache {
+    func save(image: MirrorImage, completion: @escaping (Result<String, ImageSavingError>) -> Void) {
+        completion(.success("any-id"))
     }
 }
 #else
-struct ImageToLocalGalerySaver: ImageSaving {
-    func save(data: Data, completion: @escaping (Result<Void, ImageSavingError>) -> Void) {
+struct ImageToLocalGalerySaver: ImageCache {
+    func save(image: MirrorImage, completion: @escaping (Result<String, ImageSavingError>) -> Void) {
         PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
             guard status == .authorized || status == .limited else {
                 completion(.failure(.writingPermissionError))
                 return
             }
-            
+            var assetIdentifier: String?
             PHPhotoLibrary.shared().performChanges({
                 let request = PHAssetCreationRequest.forAsset()
-                request.addResource(with: .photo, data: data, options: nil)
-            }) { success, error in
-                if success {
-                    completion(.success(()))
-                } else {
-                    completion(.failure(.savingFaild))
+                
+                if let placeholder = request.placeholderForCreatedAsset {
+                    assetIdentifier = placeholder.localIdentifier
                 }
-            }
+                request.addResource(
+                    with: .photo,
+                    data: image.data, 
+                    options: nil)
+            }, completionHandler: { success, error in
+                DispatchQueue.main.async {
+                    if let error = error {
+                        completion(.failure(.savingFaild))
+                    } else if let id = assetIdentifier {
+                        completion(.success(id))
+                    } else {
+                        completion(.failure(.savingFaild))
+                    }
+                }
+            })
         }
     }
 }

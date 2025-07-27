@@ -9,9 +9,8 @@ import SwiftUI
 
 @main
 struct MirrorApp: App {
-    let persistenceController = PersistenceController.shared
-    
     let imageSaver = ImageToLocalGalerySaver()
+    let storage = Storage()
     
     var body: some Scene {
         WindowGroup {
@@ -20,7 +19,7 @@ struct MirrorApp: App {
                     dismiss(result)
                 }
             })
-            .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            .environment(\.managedObjectContext, storage.container.viewContext)
         }
     }
 }

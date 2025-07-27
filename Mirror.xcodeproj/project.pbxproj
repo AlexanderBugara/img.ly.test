@@ -20,7 +20,9 @@
 		C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F50E2E362C4300A5015A /* ImagePicker.swift */; };
 		C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F5102E362FFB00A5015A /* PhotoEditorSwiftUIView.swift */; };
 		C8E6F5152E36816800A5015A /* ImageToLocalGalerySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F5142E36816800A5015A /* ImageToLocalGalerySaver.swift */; };
-		C8E6F5182E36819600A5015A /* ImageSaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F5172E36819600A5015A /* ImageSaving.swift */; };
+		C8E6F5182E36819600A5015A /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F5172E36819600A5015A /* ImageCache.swift */; };
+		C8E6F51C2E36870000A5015A /* Storage+ImageEditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F51B2E36870000A5015A /* Storage+ImageEditState.swift */; };
+		C8E77EF12E36910900004C03 /* ImageStateCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF02E36910900004C03 /* ImageStateCache.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,7 +58,9 @@
 		C8E6F50E2E362C4300A5015A /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		C8E6F5102E362FFB00A5015A /* PhotoEditorSwiftUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditorSwiftUIView.swift; sourceTree = "<group>"; };
 		C8E6F5142E36816800A5015A /* ImageToLocalGalerySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageToLocalGalerySaver.swift; sourceTree = "<group>"; };
-		C8E6F5172E36819600A5015A /* ImageSaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSaving.swift; sourceTree = "<group>"; };
+		C8E6F5172E36819600A5015A /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
+		C8E6F51B2E36870000A5015A /* Storage+ImageEditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Storage+ImageEditState.swift"; sourceTree = "<group>"; };
+		C8E77EF02E36910900004C03 /* ImageStateCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStateCache.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -108,7 +112,7 @@
 		C8A811282E36215B0066E0E5 /* Mirror */ = {
 			isa = PBXGroup;
 			children = (
-				C8E6F51A2E36848C00A5015A /* Infrastructure */,
+				C8E6F51A2E36848C00A5015A /* Cache */,
 				C8E6F5192E36842600A5015A /* UI */,
 				C8E6F5162E36818500A5015A /* Domain */,
 				C8A811292E36215B0066E0E5 /* MirrorApp.swift */,
@@ -155,7 +159,8 @@
 			isa = PBXGroup;
 			children = (
 				C8E6F5132E36815200A5015A /* Interactors */,
-				C8E6F5172E36819600A5015A /* ImageSaving.swift */,
+				C8E6F5172E36819600A5015A /* ImageCache.swift */,
+				C8E77EF02E36910900004C03 /* ImageStateCache.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -170,11 +175,20 @@
 			path = UI;
 			sourceTree = "<group>";
 		};
-		C8E6F51A2E36848C00A5015A /* Infrastructure */ = {
+		C8E6F51A2E36848C00A5015A /* Cache */ = {
 			isa = PBXGroup;
 			children = (
-				C8A811322E36215C0066E0E5 /* Storage.swift */,
+				C8E77EEF2E36901000004C03 /* Infrastructure */,
+				C8E6F51B2E36870000A5015A /* Storage+ImageEditState.swift */,
+			);
+			path = Cache;
+			sourceTree = "<group>";
+		};
+		C8E77EEF2E36901000004C03 /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
 				C8A811342E36215C0066E0E5 /* Mirror.xcdatamodeld */,
+				C8A811322E36215C0066E0E5 /* Storage.swift */,
 			);
 			path = Infrastructure;
 			sourceTree = "<group>";
@@ -318,11 +332,13 @@
 				C8A811332E36215C0066E0E5 /* Storage.swift in Sources */,
 				C8E6F5152E36816800A5015A /* ImageToLocalGalerySaver.swift in Sources */,
 				C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */,
+				C8E77EF12E36910900004C03 /* ImageStateCache.swift in Sources */,
 				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
 				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,
+				C8E6F51C2E36870000A5015A /* Storage+ImageEditState.swift in Sources */,
 				C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */,
 				C8A8112A2E36215B0066E0E5 /* MirrorApp.swift in Sources */,
-				C8E6F5182E36819600A5015A /* ImageSaving.swift in Sources */,
+				C8E6F5182E36819600A5015A /* ImageCache.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
