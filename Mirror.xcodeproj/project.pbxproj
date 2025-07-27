@@ -24,9 +24,10 @@
 		C8E6F51C2E36870000A5015A /* Storage+ImageEditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F51B2E36870000A5015A /* Storage+ImageEditState.swift */; };
 		C8E77EF12E36910900004C03 /* ImageStateCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF02E36910900004C03 /* ImageStateCache.swift */; };
 		C8E77EF32E36957C00004C03 /* ImageEntity+New.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF22E36957C00004C03 /* ImageEntity+New.swift */; };
-		C8E77EF52E36988E00004C03 /* LocalImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF42E36988E00004C03 /* LocalImageLoader.swift */; };
+		C8E77EF52E36988E00004C03 /* LocalImageStateLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF42E36988E00004C03 /* LocalImageStateLoader.swift */; };
 		C8E77EF82E369BC700004C03 /* SaveImageCacheStateInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EF72E369BC700004C03 /* SaveImageCacheStateInteractor.swift */; };
 		C8E77EFB2E36B48500004C03 /* ImageSaveComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EFA2E36B48500004C03 /* ImageSaveComposer.swift */; };
+		C8E77EFF2E36DED700004C03 /* LocalImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EFE2E36DED700004C03 /* LocalImageLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,9 +67,10 @@
 		C8E6F51B2E36870000A5015A /* Storage+ImageEditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Storage+ImageEditState.swift"; sourceTree = "<group>"; };
 		C8E77EF02E36910900004C03 /* ImageStateCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStateCache.swift; sourceTree = "<group>"; };
 		C8E77EF22E36957C00004C03 /* ImageEntity+New.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImageEntity+New.swift"; sourceTree = "<group>"; };
-		C8E77EF42E36988E00004C03 /* LocalImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalImageLoader.swift; sourceTree = "<group>"; };
+		C8E77EF42E36988E00004C03 /* LocalImageStateLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalImageStateLoader.swift; sourceTree = "<group>"; };
 		C8E77EF72E369BC700004C03 /* SaveImageCacheStateInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveImageCacheStateInteractor.swift; sourceTree = "<group>"; };
 		C8E77EFA2E36B48500004C03 /* ImageSaveComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSaveComposer.swift; sourceTree = "<group>"; };
+		C8E77EFE2E36DED700004C03 /* LocalImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalImageLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -189,7 +191,8 @@
 			isa = PBXGroup;
 			children = (
 				C8E77EEF2E36901000004C03 /* Infrastructure */,
-				C8E77EF42E36988E00004C03 /* LocalImageLoader.swift */,
+				C8E77EF42E36988E00004C03 /* LocalImageStateLoader.swift */,
+				C8E77EFE2E36DED700004C03 /* LocalImageLoader.swift */,
 			);
 			path = Cache;
 			sourceTree = "<group>";
@@ -358,6 +361,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C8A811332E36215C0066E0E5 /* Storage.swift in Sources */,
+				C8E77EFF2E36DED700004C03 /* LocalImageLoader.swift in Sources */,
 				C8E6F5152E36816800A5015A /* ImageToLocalGalerySaver.swift in Sources */,
 				C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */,
 				C8E77EF82E369BC700004C03 /* SaveImageCacheStateInteractor.swift in Sources */,
@@ -369,7 +373,7 @@
 				C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */,
 				C8A8112A2E36215B0066E0E5 /* MirrorApp.swift in Sources */,
 				C8E6F5182E36819600A5015A /* ImageCache.swift in Sources */,
-				C8E77EF52E36988E00004C03 /* LocalImageLoader.swift in Sources */,
+				C8E77EF52E36988E00004C03 /* LocalImageStateLoader.swift in Sources */,
 				C8E77EF32E36957C00004C03 /* ImageEntity+New.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

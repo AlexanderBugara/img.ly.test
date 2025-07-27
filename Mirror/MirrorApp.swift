@@ -19,7 +19,7 @@ struct MirrorApp: App {
                     image: image,
                     imageSaveInteractor: ImageSaveComposer.compose(
                         galery: imageSaver,
-                        storage: LocalImageLoader(
+                        storage: LocalImageStateLoader(
                             storage: storage
                         ))
                 ) { result in

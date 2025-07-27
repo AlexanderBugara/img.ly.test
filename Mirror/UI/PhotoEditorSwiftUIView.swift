@@ -9,15 +9,22 @@ import SwiftUI
 import PhotoEditorSDK
 import ImglyKit
 
+enum PhotoEditorError: Error {
+    case unknownImageFormatError
+    case didFail
+}
 struct PhotoEditorSwiftUIView: View {
     let image: UIImage
     let imageSaveInteractor: ImageCache
-    let dismissAction: ((Result<UIImage?, Error>) -> Void)
+    let dismissAction: ((Result<UIImage?, PhotoEditorError>) -> Void)
     
     var body: some View {
         PhotoEditor(photo: Photo(image: image))
             .onDidSave { result in
-                
+                guard let uti = result.output.uti, let type = UTType(uti as String) else {
+                    dismissAction(.failure(.unknownImageFormatError))
+                    return
+                }
                 let serialized = result.task.model.serialized(
                     with: result.task.photo,
                     includeImageData: false,
@@ -25,6 +32,8 @@ struct PhotoEditorSwiftUIView: View {
                 
                 imageSaveInteractor.save(
                     image: MirrorImage(
+                        fileType: type, 
+                        fileName: nil,
                         image: result.output.data,
                         serialized: serialized
                     )
@@ -42,7 +51,7 @@ struct PhotoEditorSwiftUIView: View {
                 dismissAction(.success(nil))
             }
             .onDidFail { error in
-                dismissAction(.failure(error))
+                dismissAction(.failure(.didFail))
             }
             .ignoresSafeArea()
     }

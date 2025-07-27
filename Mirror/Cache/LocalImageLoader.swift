@@ -2,18 +2,23 @@
 //  LocalImageLoader.swift
 //  Mirror
 //
-//  Created by Oleksandr Buhara on 7/27/25.
+//  Created by Oleksandr Buhara on 7/28/25.
 //
 
 import Foundation
 
-struct LocalImageLoader: ImageStateCache {
-    let storage: StorageImageChangingStateSaving
+struct LocalImageLoader: ImageCache {
     
-    func save(state: MirrorEditState,
-              completion: @escaping (Result<Void, ImageStateSavingError>) -> Void) {
-        storage.save(state: LocalImageState(JSON: state.JSON, id: state.id), completion: {
-            completion(.success(()))
-        })
+    func save(image: MirrorImage,
+              completion: @escaping (Result<String, ImageSavingError>) -> Void) {
+        guard let fileName = image.fileName else { return }
+        let temporaryDirectoryURL = FileManager.default.temporaryDirectory
+        let localURL = temporaryDirectoryURL.appending(component: fileName)
+        if FileManager.default.fileExists(atPath: localURL.path) {
+          try? FileManager.default.removeItem(at: localURL)
+        }
+
+        try? image.image.write(to: localURL)
     }
 }
+

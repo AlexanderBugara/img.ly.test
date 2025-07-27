@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UniformTypeIdentifiers
 
 enum ImageSavingError: Error {
     case writingPermissionError
@@ -14,6 +15,8 @@ enum ImageSavingError: Error {
 }
 
 struct MirrorImage {
+    let fileType: UTType?
+    let fileName: String?
     let image: Data
     let serialized: Data?
 }

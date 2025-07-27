@@ -12,7 +12,7 @@ struct ContentView: View {
     @State private var image: UIImage? = nil
     @State private var editimage: UIImage? = nil
     @State private var showPhotoEditor: Bool = false
-    let photoEditorView: (UIImage, _ dissmiss: @escaping (Result<UIImage?, Error>) -> Void) -> PhotoEditorSwiftUIView
+    let photoEditorView: (UIImage, _ dissmiss: @escaping (Result<UIImage?, PhotoEditorError>) -> Void) -> PhotoEditorSwiftUIView
     
     var body: some View {
         VStack(spacing: 20) {
