@@ -11,7 +11,7 @@
 		C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8112B2E36215B0066E0E5 /* ContentView.swift */; };
 		C8A8112E2E36215C0066E0E5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C8A8112D2E36215C0066E0E5 /* Assets.xcassets */; };
 		C8A811312E36215C0066E0E5 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C8A811302E36215C0066E0E5 /* Preview Assets.xcassets */; };
-		C8A811332E36215C0066E0E5 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A811322E36215C0066E0E5 /* Persistence.swift */; };
+		C8A811332E36215C0066E0E5 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A811322E36215C0066E0E5 /* Storage.swift */; };
 		C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C8A811342E36215C0066E0E5 /* Mirror.xcdatamodeld */; };
 		C8A811402E36215D0066E0E5 /* MirrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8113F2E36215D0066E0E5 /* MirrorTests.swift */; };
 		C8A8114A2E36215D0066E0E5 /* MirrorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A811492E36215D0066E0E5 /* MirrorUITests.swift */; };
@@ -46,7 +46,7 @@
 		C8A8112B2E36215B0066E0E5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C8A8112D2E36215C0066E0E5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C8A811302E36215C0066E0E5 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		C8A811322E36215C0066E0E5 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		C8A811322E36215C0066E0E5 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
 		C8A811352E36215C0066E0E5 /* Mirror.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Mirror.xcdatamodel; sourceTree = "<group>"; };
 		C8A8113B2E36215D0066E0E5 /* MirrorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MirrorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8A8113F2E36215D0066E0E5 /* MirrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorTests.swift; sourceTree = "<group>"; };
@@ -173,7 +173,7 @@
 		C8E6F51A2E36848C00A5015A /* Infrastructure */ = {
 			isa = PBXGroup;
 			children = (
-				C8A811322E36215C0066E0E5 /* Persistence.swift */,
+				C8A811322E36215C0066E0E5 /* Storage.swift */,
 				C8A811342E36215C0066E0E5 /* Mirror.xcdatamodeld */,
 			);
 			path = Infrastructure;
@@ -315,7 +315,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C8A811332E36215C0066E0E5 /* Persistence.swift in Sources */,
+				C8A811332E36215C0066E0E5 /* Storage.swift in Sources */,
 				C8E6F5152E36816800A5015A /* ImageToLocalGalerySaver.swift in Sources */,
 				C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */,
 				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
