@@ -10,13 +10,19 @@ import SwiftUI
 @main
 struct MirrorApp: App {
     let imageSaver = ImageToLocalGalerySaver()
-    lazy var imageStateCacher = LocalImageLoader(storage: storage)
     let storage = Storage()
     
     var body: some Scene {
         WindowGroup {
             ContentView(photoEditorView: { image, dismiss  in
-                PhotoEditorSwiftUIView(image: image, imageSaveInteractor: self.imageSaver) { result in
+                PhotoEditorSwiftUIView(
+                    image: image,
+                    imageSaveInteractor: ImageSaveComposer.compose(
+                        galery: imageSaver,
+                        storage: LocalImageLoader(
+                            storage: storage
+                        ))
+                ) { result in
                     dismiss(result)
                 }
             })

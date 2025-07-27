@@ -11,7 +11,7 @@ import CoreData
 extension ImageEntity {
     static func find(by id: String, in context: NSManagedObjectContext) throws -> ImageEntity? {
         let request = NSFetchRequest<ImageEntity>(entityName: entity().name!)
-        request.predicate =  NSPredicate(format: "id == %@", id)
+        request.predicate =  NSPredicate(format: "resourseID == %@", id)
         request.returnsObjectsAsFaults = false
         return try context.fetch(request).first
     }

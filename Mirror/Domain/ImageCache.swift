@@ -9,12 +9,13 @@ import Foundation
 
 enum ImageSavingError: Error {
     case writingPermissionError
-    case savingFaild
+    case savingImageFailed
+    case savingStateFailed
 }
 
 struct MirrorImage {
     let image: Data
-    let stage: Data?
+    let serialized: Data?
 }
 
 protocol ImageCache {

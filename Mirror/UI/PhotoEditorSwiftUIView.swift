@@ -26,7 +26,7 @@ struct PhotoEditorSwiftUIView: View {
                     assetCatalog: AssetCatalog())
                 
                 imageSaveInteractor.save(
-                    image: MirrorImage(image: result.output.data, stage: serialized)
+                    image: MirrorImage(image: result.output.data, serialized: serialized)
                 ) { savingResult in
                     switch savingResult {
                     case .success:
