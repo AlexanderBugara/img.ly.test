@@ -16,6 +16,14 @@ protocol StorageImageChangingStateSaving {
     func save(state: LocalImageState, completion: @escaping () -> Void)
 }
 
+protocol StorageImageLoading {
+    func latest(completion: @escaping (LocalImageState?) -> Void)
+}
+
+protocol StorageImageDeletion {
+    func remove(state: LocalImageState, completion: @escaping () -> Void)
+}
+
 extension Storage: StorageImageChangingStateSaving {
     func save(state: LocalImageState, completion: @escaping () -> Void) {
         perform { context in
@@ -27,6 +35,42 @@ extension Storage: StorageImageChangingStateSaving {
                 try context.save()
             }
             completion()
+        }
+    }
+}
+extension Storage: StorageImageLoading {
+    func latest(completion: @escaping (LocalImageState?) -> Void) {
+        perform { context in
+            do {
+                let imageEntity = try ImageEntity.findLatest(in: context)
+                guard
+                    let json = imageEntity?.json,
+                    let id = imageEntity?.resourseID
+                else {
+                    completion(nil)
+                    return
+                }
+                
+                let state = LocalImageState(JSON: json, id: id)
+                completion(state)
+            } catch {
+                completion(nil)
+            }
+        }
+    }
+}
+
+extension Storage: StorageImageDeletion {
+    func remove(state: LocalImageState, completion: @escaping () -> Void) {
+        perform { context in
+            do {
+                try ImageEntity.find(by: state.id, in: context)
+                    .map(context.delete)
+                    .map(context.save)
+                completion()
+            } catch {
+                completion()
+            }
         }
     }
 }

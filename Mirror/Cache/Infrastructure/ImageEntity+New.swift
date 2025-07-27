@@ -20,4 +20,15 @@ extension ImageEntity {
         try find(by: id, in: context).map(context.delete)
         return ImageEntity(context: context)
     }
+    
+    static func findLatest(in context: NSManagedObjectContext) throws -> ImageEntity? {
+        let request = NSFetchRequest<ImageEntity>(entityName: entity().name!)
+            request.sortDescriptors = [
+                NSSortDescriptor(key: "timestamp", ascending: false)
+            ]
+            request.fetchLimit = 1
+            request.returnsObjectsAsFaults = false
+
+            return try context.fetch(request).first
+    }
 }

@@ -13,7 +13,7 @@ struct FileImageLoader: ImageCache {
               completion: @escaping (Result<String, ImageSavingError>) -> Void) {
         guard let fileName = image.fileName, let type = image.fileType else { return }
         let temporaryDirectoryURL = FileManager.default.temporaryDirectory
-        let localURL = temporaryDirectoryURL.appendingPathComponent(UUID().uuidString, conformingTo: type)
+        let localURL = temporaryDirectoryURL.appendingPathComponent(fileName, conformingTo: type)
         if FileManager.default.fileExists(atPath: localURL.path) {
           try? FileManager.default.removeItem(at: localURL)
         }
