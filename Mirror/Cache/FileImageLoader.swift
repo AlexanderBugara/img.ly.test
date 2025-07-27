@@ -7,13 +7,13 @@
 
 import Foundation
 
-struct LocalImageLoader: ImageCache {
+struct FileImageLoader: ImageCache {
     
     func save(image: MirrorImage,
               completion: @escaping (Result<String, ImageSavingError>) -> Void) {
-        guard let fileName = image.fileName else { return }
+        guard let fileName = image.fileName, let type = image.fileType else { return }
         let temporaryDirectoryURL = FileManager.default.temporaryDirectory
-        let localURL = temporaryDirectoryURL.appending(component: fileName)
+        let localURL = temporaryDirectoryURL.appendingPathComponent(UUID().uuidString, conformingTo: type)
         if FileManager.default.fileExists(atPath: localURL.path) {
           try? FileManager.default.removeItem(at: localURL)
         }

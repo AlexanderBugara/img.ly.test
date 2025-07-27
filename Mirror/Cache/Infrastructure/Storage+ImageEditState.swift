@@ -23,6 +23,7 @@ extension Storage: StorageImageChangingStateSaving {
                 let imageEntity = try ImageEntity.newUniqueInstance(by: state.id, in: context)
                 imageEntity.resourseID = state.id
                 imageEntity.json = state.JSON
+                imageEntity.timestamp = Date()
                 try context.save()
             }
             completion()

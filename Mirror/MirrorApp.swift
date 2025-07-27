@@ -9,7 +9,6 @@ import SwiftUI
 
 @main
 struct MirrorApp: App {
-    let imageSaver = ImageToLocalGalerySaver()
     let storage = Storage()
     
     var body: some Scene {
@@ -18,7 +17,8 @@ struct MirrorApp: App {
                 PhotoEditorSwiftUIView(
                     image: image,
                     imageSaveInteractor: ImageSaveComposer.compose(
-                        galery: imageSaver,
+                        galery: ImageToLocalGalerySaver(),
+                        fileCache: FileImageLoader(),
                         storage: LocalImageStateLoader(
                             storage: storage
                         ))
