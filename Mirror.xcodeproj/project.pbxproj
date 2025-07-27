@@ -17,6 +17,7 @@
 		C8A8114A2E36215D0066E0E5 /* MirrorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A811492E36215D0066E0E5 /* MirrorUITests.swift */; };
 		C8A8114C2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8114B2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift */; };
 		C8E6F50D2E36287A00A5015A /* PhotoEditorSDK in Frameworks */ = {isa = PBXBuildFile; productRef = C8E6F50C2E36287A00A5015A /* PhotoEditorSDK */; };
+		C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E6F50E2E362C4300A5015A /* ImagePicker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +50,7 @@
 		C8A811452E36215D0066E0E5 /* MirrorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MirrorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8A811492E36215D0066E0E5 /* MirrorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorUITests.swift; sourceTree = "<group>"; };
 		C8A8114B2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		C8E6F50E2E362C4300A5015A /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +108,7 @@
 				C8A811322E36215C0066E0E5 /* Persistence.swift */,
 				C8A811342E36215C0066E0E5 /* Mirror.xcdatamodeld */,
 				C8A8112F2E36215C0066E0E5 /* Preview Content */,
+				C8E6F50E2E362C4300A5015A /* ImagePicker.swift */,
 			);
 			path = Mirror;
 			sourceTree = "<group>";
@@ -273,6 +276,7 @@
 			files = (
 				C8A811332E36215C0066E0E5 /* Persistence.swift in Sources */,
 				C8A8112C2E36215B0066E0E5 /* ContentView.swift in Sources */,
+				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
 				C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */,
 				C8A8112A2E36215B0066E0E5 /* MirrorApp.swift in Sources */,
 			);
