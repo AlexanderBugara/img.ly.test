@@ -6,3 +6,19 @@
 //
 
 import Foundation
+
+struct MirrorEditState {
+    let id: String
+    let JSON: String
+}
+
+enum ImageStateSavingError: Error {
+    case savingFaild
+}
+
+protocol ImageStateCache {
+    func save(
+        state: MirrorEditState,
+        completion: @escaping (Result<Void, ImageStateSavingError>) -> Void)
+}
+

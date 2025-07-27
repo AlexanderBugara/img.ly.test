@@ -8,8 +8,9 @@
 import CoreData
 
 struct Storage {
-    let container: NSPersistentContainer
-
+    private let container: NSPersistentContainer
+    private let context: NSManagedObjectContext
+    
     init(inMemory: Bool = false) {
         container = NSPersistentContainer(name: "Mirror")
         if inMemory {
@@ -21,6 +22,12 @@ struct Storage {
             }
         })
         container.viewContext.automaticallyMergesChangesFromParent = true
+        context = container.newBackgroundContext()
+    }
+    
+    func perform(_ action: @escaping (NSManagedObjectContext) -> Void) {
+        let context = self.context
+        context.perform { action(context) }
     }
 }
 

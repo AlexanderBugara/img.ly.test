@@ -12,11 +12,6 @@ enum ImageSavingError: Error {
     case savingFaild
 }
 
-struct MirrorEditState {
-    let id: UUID
-    let JSON: String
-}
-
 struct MirrorImage {
     let data: Data
 }

@@ -19,7 +19,6 @@ struct MirrorApp: App {
                     dismiss(result)
                 }
             })
-            .environment(\.managedObjectContext, storage.container.viewContext)
         }
     }
 }
