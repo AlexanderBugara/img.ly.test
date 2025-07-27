@@ -30,16 +30,16 @@ struct ImageToLocalGalerySaver: ImageCache {
                 }
                 request.addResource(
                     with: .photo,
-                    data: image.data, 
+                    data: image.image,
                     options: nil)
             }, completionHandler: { success, error in
                 DispatchQueue.main.async {
-                    if let error = error {
-                        completion(.failure(.savingFaild))
+                    if error != nil {
+                        completion(.failure(.savingImageFailed))
                     } else if let id = assetIdentifier {
                         completion(.success(id))
                     } else {
-                        completion(.failure(.savingFaild))
+                        completion(.failure(.savingImageFailed))
                     }
                 }
             })

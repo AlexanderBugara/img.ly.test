@@ -39,9 +39,9 @@ struct ContentView: View {
             if let image = image {
                 photoEditorView(image) { result in
                     switch result {
-                    case let .success(image):
-                        self.editimage = image
-                        self.image = image
+                    case let .success(img):
+                        self.editimage = img
+                        self.image = img
                     case let .failure(error):
                         break
                     }

@@ -27,7 +27,7 @@ struct SaveImageCacheStateDecorator: ImageCache {
                 } else {
                     completion(.failure(.savingStateFailed))
                 }
-            case let .failure(error):
+            case .failure:
                 completion(.failure(.savingImageFailed))
             }
         }
@@ -39,7 +39,7 @@ struct SaveImageCacheStateDecorator: ImageCache {
             completion: { result in
                 switch result {
                 case .success: completion(.success(id))
-                case let .failure(error): completion(.failure(.savingStateFailed))
+                case .failure: completion(.failure(.savingStateFailed))
                 }
             })
     }

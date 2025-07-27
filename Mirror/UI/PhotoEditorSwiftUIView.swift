@@ -9,8 +9,6 @@ import SwiftUI
 import PhotoEditorSDK
 import ImglyKit
 
-
-
 struct PhotoEditorSwiftUIView: View {
     let image: UIImage
     let imageSaveInteractor: ImageCache
@@ -26,7 +24,10 @@ struct PhotoEditorSwiftUIView: View {
                     assetCatalog: AssetCatalog())
                 
                 imageSaveInteractor.save(
-                    image: MirrorImage(image: result.output.data, serialized: serialized)
+                    image: MirrorImage(
+                        image: result.output.data,
+                        serialized: serialized
+                    )
                 ) { savingResult in
                     switch savingResult {
                     case .success:
