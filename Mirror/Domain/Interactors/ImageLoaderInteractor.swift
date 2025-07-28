@@ -39,7 +39,7 @@ struct ImageLoaderInteractor: ImageWithStageLoading {
                         loadLatest(completion: completion)
                     }
                 }
-            case let .failure(error):
+            case .failure:
                 completion(.failure(.empty))
             }
         }
@@ -49,7 +49,7 @@ struct ImageLoaderInteractor: ImageWithStageLoading {
         imageLoader.load(state: state) { result in
             switch result {
             case let .success(image): completion(image)
-            case let .failure(error): completion(nil)
+            case .failure: completion(nil)
             }
         }
     }

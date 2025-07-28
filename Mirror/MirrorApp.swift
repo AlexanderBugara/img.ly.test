@@ -13,26 +13,16 @@ struct MirrorApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView(photoEditorView: { image, dismiss  in
-                PhotoEditorSwiftUIView(
-                    image: image,
-                    imageSaveInteractor: ImageSaveComposer.compose(
-                        galery: ImageToLocalGalerySaver(),
-                        fileCache: FileImageLoader(),
-                        storage: LocalImageStateLoader(
-                            storage: storage
-                        ))
-                ) { result in
-                    dismiss(result)
-                }
-            }, imageWithStageLoader: ImageLoaderInteractor(
-                stateLoader: LocalImageStateLoader(
-                    storage: storage
-                ),
-                stateRemover: LocalImageStateLoader(
-                    storage: storage
-                ),
-                imageLoader: FileImageLoader()))
+            ContentView(
+                imageWithStageLoader: ImageLoaderComposer.compose(storage),
+                photoEditorView: { item, dismiss  in
+                    PhotoEditorContainerView(
+                        editorItem: item,
+                        imageSaveInteractor: ImageSaveComposer.compose(storage)
+                    ) { result in
+                        dismiss(result)
+                    }
+                })
         }
     }
 }

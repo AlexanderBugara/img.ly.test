@@ -13,13 +13,59 @@ enum PhotoEditorError: Error {
     case unknownImageFormatError
     case didFail
 }
-struct PhotoEditorSwiftUIView: View {
+struct PhotoEditorContainerView: View {
+    let editorItem: PhotoEditorItem?
+    let imageSaveInteractor: ImageCache
+    let dismissAction: ((Result<UIImage?, PhotoEditorError>) -> Void)
+    
+    var body: some View {
+        if let editorItem = editorItem {
+            switch editorItem {
+            case let .image(image):
+                if let image = image {
+                    EditorView(
+                        editModel: nil,
+                        image: image,
+                        imageSaveInteractor: imageSaveInteractor,
+                        dismissAction: dismissAction)
+                } else {
+                    ErrorView()
+                }
+            case let .restore(compoundState):
+                if let image = UIImage(data: compoundState.image.image),
+                    let data = compoundState.state.JSON.data(using: .utf8) {
+                    EditorView(
+                        editModel: ImglyKit.PhotoEditModel(
+                            serializedData: data,
+                            referenceSize: nil,
+                            assetCatalog: AssetCatalog()),
+                        image: image,
+                        imageSaveInteractor: imageSaveInteractor,
+                        dismissAction: dismissAction)
+                } else {
+                    ErrorView()
+                }
+            }
+        } else {
+            ErrorView()
+        }
+    }
+}
+
+struct ErrorView: View {
+    var body: some View {
+        Text("Edit is not available for selected or restored item.")
+    }
+}
+
+struct EditorView: View {
+    let editModel: ImglyKit.PhotoEditModel?
     let image: UIImage
     let imageSaveInteractor: ImageCache
     let dismissAction: ((Result<UIImage?, PhotoEditorError>) -> Void)
     
     var body: some View {
-        PhotoEditor(photo: Photo(image: image))
+        PhotoEditor(photo: Photo(image: image), photoEditModel: editModel)
             .onDidSave { result in
                 guard let uti = result.output.uti, let type = UTType(uti as String) else {
                     dismissAction(.failure(.unknownImageFormatError))
@@ -32,7 +78,7 @@ struct PhotoEditorSwiftUIView: View {
                 
                 imageSaveInteractor.save(
                     image: MirrorImage(
-                        fileType: type, 
+                        fileType: type,
                         fileName: nil,
                         image: result.output.data,
                         serialized: serialized
@@ -43,7 +89,7 @@ struct PhotoEditorSwiftUIView: View {
                         dismissAction(
                             .success(UIImage(
                                 data: result.output.data)))
-                    case let .failure(error): break
+                    case .failure: break
                     }
                 }
             }

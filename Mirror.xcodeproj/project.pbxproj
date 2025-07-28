@@ -30,6 +30,7 @@
 		C8E77EFF2E36DED700004C03 /* FileImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EFE2E36DED700004C03 /* FileImageLoader.swift */; };
 		C8E77F012E36E56E00004C03 /* SaveImageCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */; };
 		C8E77F032E36F19400004C03 /* ImageLoaderInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */; };
+		C8E77F052E382F5200004C03 /* ImageLoaderComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F042E382F5200004C03 /* ImageLoaderComposer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,6 +76,7 @@
 		C8E77EFE2E36DED700004C03 /* FileImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileImageLoader.swift; sourceTree = "<group>"; };
 		C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveImageCompositor.swift; sourceTree = "<group>"; };
 		C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoaderInteractor.swift; sourceTree = "<group>"; };
+		C8E77F042E382F5200004C03 /* ImageLoaderComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoaderComposer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -226,6 +228,7 @@
 			isa = PBXGroup;
 			children = (
 				C8E77EFA2E36B48500004C03 /* ImageSaveComposer.swift */,
+				C8E77F042E382F5200004C03 /* ImageLoaderComposer.swift */,
 			);
 			path = Composers;
 			sourceTree = "<group>";
@@ -373,6 +376,7 @@
 				C8E77EF82E369BC700004C03 /* SaveImageCacheStateDecorator.swift in Sources */,
 				C8E77F012E36E56E00004C03 /* SaveImageCompositor.swift in Sources */,
 				C8E77EF12E36910900004C03 /* ImageStateCache.swift in Sources */,
+				C8E77F052E382F5200004C03 /* ImageLoaderComposer.swift in Sources */,
 				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
 				C8E77EFB2E36B48500004C03 /* ImageSaveComposer.swift in Sources */,
 				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,

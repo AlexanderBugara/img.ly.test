@@ -9,11 +9,13 @@ import Foundation
 
 struct ImageSaveComposer {
     private init() {}
-    static func compose(galery: ImageCache, fileCache: ImageCache, storage: ImageStateCache) -> ImageCache {
+    static func compose(_ storage: Storage) -> ImageCache {
         SaveImageCompositor(gallery: SaveImageCacheStateDecorator(
-            decoratee: galery,
-            imageSteteCache: storage,
-            mapper: JSONMapper.map), fileCache: fileCache)
+            decoratee: ImageToLocalGalerySaver(),
+            imageSteteCache: LocalImageStateLoader(
+                storage: storage
+            ),
+            mapper: JSONMapper.map), fileCache: FileImageLoader())
         
     }
 }
