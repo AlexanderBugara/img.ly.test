@@ -13,7 +13,7 @@
 		C8A811312E36215C0066E0E5 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C8A811302E36215C0066E0E5 /* Preview Assets.xcassets */; };
 		C8A811332E36215C0066E0E5 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A811322E36215C0066E0E5 /* Storage.swift */; };
 		C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C8A811342E36215C0066E0E5 /* Mirror.xcdatamodeld */; };
-		C8A811402E36215D0066E0E5 /* MirrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8113F2E36215D0066E0E5 /* MirrorTests.swift */; };
+		C8A811402E36215D0066E0E5 /* LocalImageStateLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8113F2E36215D0066E0E5 /* LocalImageStateLoaderTests.swift */; };
 		C8A8114A2E36215D0066E0E5 /* MirrorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A811492E36215D0066E0E5 /* MirrorUITests.swift */; };
 		C8A8114C2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A8114B2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift */; };
 		C8E6F50D2E36287A00A5015A /* PhotoEditorSDK in Frameworks */ = {isa = PBXBuildFile; productRef = C8E6F50C2E36287A00A5015A /* PhotoEditorSDK */; };
@@ -58,7 +58,7 @@
 		C8A811322E36215C0066E0E5 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
 		C8A811352E36215C0066E0E5 /* Mirror.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Mirror.xcdatamodel; sourceTree = "<group>"; };
 		C8A8113B2E36215D0066E0E5 /* MirrorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MirrorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		C8A8113F2E36215D0066E0E5 /* MirrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorTests.swift; sourceTree = "<group>"; };
+		C8A8113F2E36215D0066E0E5 /* LocalImageStateLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalImageStateLoaderTests.swift; sourceTree = "<group>"; };
 		C8A811452E36215D0066E0E5 /* MirrorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MirrorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8A811492E36215D0066E0E5 /* MirrorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorUITests.swift; sourceTree = "<group>"; };
 		C8A8114B2E36215D0066E0E5 /* MirrorUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorUITestsLaunchTests.swift; sourceTree = "<group>"; };
@@ -149,7 +149,7 @@
 		C8A8113E2E36215D0066E0E5 /* MirrorTests */ = {
 			isa = PBXGroup;
 			children = (
-				C8A8113F2E36215D0066E0E5 /* MirrorTests.swift */,
+				C8A8113F2E36215D0066E0E5 /* LocalImageStateLoaderTests.swift */,
 			);
 			path = MirrorTests;
 			sourceTree = "<group>";
@@ -390,7 +390,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C8A811402E36215D0066E0E5 /* MirrorTests.swift in Sources */,
+				C8A811402E36215D0066E0E5 /* LocalImageStateLoaderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
