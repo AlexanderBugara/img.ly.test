@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var editimage: UIImage? = nil
     @State private var showPhotoEditor: Bool = false
     let photoEditorView: (UIImage, _ dissmiss: @escaping (Result<UIImage?, PhotoEditorError>) -> Void) -> PhotoEditorSwiftUIView
+    let imageWithStageLoader: ImageWithStageLoading
     
     var body: some View {
         VStack(spacing: 20) {
@@ -52,6 +53,14 @@ struct ContentView: View {
         .onChange(of: image) { newImage in
             if newImage != nil && newImage != editimage {
                 showPhotoEditor = true
+            }
+        }
+        .onAppear {
+            imageWithStageLoader.loadLatest { result in
+                switch result {
+                case let .success(imageWithStage): break
+                case let .failure(error): break
+                }
             }
         }
     }

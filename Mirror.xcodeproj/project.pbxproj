@@ -29,6 +29,7 @@
 		C8E77EFB2E36B48500004C03 /* ImageSaveComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EFA2E36B48500004C03 /* ImageSaveComposer.swift */; };
 		C8E77EFF2E36DED700004C03 /* FileImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77EFE2E36DED700004C03 /* FileImageLoader.swift */; };
 		C8E77F012E36E56E00004C03 /* SaveImageCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */; };
+		C8E77F032E36F19400004C03 /* ImageLoaderInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +74,7 @@
 		C8E77EFA2E36B48500004C03 /* ImageSaveComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSaveComposer.swift; sourceTree = "<group>"; };
 		C8E77EFE2E36DED700004C03 /* FileImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileImageLoader.swift; sourceTree = "<group>"; };
 		C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveImageCompositor.swift; sourceTree = "<group>"; };
+		C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoaderInteractor.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -164,7 +166,7 @@
 		C8E6F5132E36815200A5015A /* Interactors */ = {
 			isa = PBXGroup;
 			children = (
-				C8E6F5142E36816800A5015A /* ImageToLocalGalerySaver.swift */,
+				C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */,
 			);
 			path = Interactors;
 			sourceTree = "<group>";
@@ -195,6 +197,7 @@
 				C8E77EEF2E36901000004C03 /* Infrastructure */,
 				C8E77EF42E36988E00004C03 /* LocalImageStateLoader.swift */,
 				C8E77EFE2E36DED700004C03 /* FileImageLoader.swift */,
+				C8E6F5142E36816800A5015A /* ImageToLocalGalerySaver.swift */,
 			);
 			path = Cache;
 			sourceTree = "<group>";
@@ -374,6 +377,7 @@
 				C8E77EFB2E36B48500004C03 /* ImageSaveComposer.swift in Sources */,
 				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,
 				C8E6F51C2E36870000A5015A /* Storage+ImageEditState.swift in Sources */,
+				C8E77F032E36F19400004C03 /* ImageLoaderInteractor.swift in Sources */,
 				C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */,
 				C8A8112A2E36215B0066E0E5 /* MirrorApp.swift in Sources */,
 				C8E6F5182E36819600A5015A /* ImageCache.swift in Sources */,

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UniformTypeIdentifiers
 
 struct FileImageLoader: ImageCache {
     
@@ -22,3 +23,19 @@ struct FileImageLoader: ImageCache {
     }
 }
 
+extension FileImageLoader: ImageLoading {
+    func load(state: MirrorEditState, completion: @escaping (Result<MirrorImage, ImageStateLoadingError>) -> Void) {
+        guard let type = UTType("jpg") else {
+            completion(.failure(.loadingError))
+            return
+        }
+        
+        let temporaryDirectoryURL = FileManager.default.temporaryDirectory
+        let localURL = temporaryDirectoryURL.appendingPathComponent(state.id, conformingTo: type)
+        if let image = try? Data(contentsOf: localURL)  {
+            completion(.success(MirrorImage(fileType: type, fileName: state.id, image: image, serialized: nil)))
+        } else {
+            completion(.failure(.loadingError))
+        }
+    }
+}

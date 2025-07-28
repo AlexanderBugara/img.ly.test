@@ -16,11 +16,11 @@ protocol StorageImageChangingStateSaving {
     func save(state: LocalImageState, completion: @escaping () -> Void)
 }
 
-protocol StorageImageLoading {
+protocol StorageImageSateLoading {
     func latest(completion: @escaping (LocalImageState?) -> Void)
 }
 
-protocol StorageImageDeletion {
+protocol StorageImageSateDeletion {
     func remove(state: LocalImageState, completion: @escaping () -> Void)
 }
 
@@ -38,7 +38,7 @@ extension Storage: StorageImageChangingStateSaving {
         }
     }
 }
-extension Storage: StorageImageLoading {
+extension Storage: StorageImageSateLoading {
     func latest(completion: @escaping (LocalImageState?) -> Void) {
         perform { context in
             do {
@@ -60,7 +60,7 @@ extension Storage: StorageImageLoading {
     }
 }
 
-extension Storage: StorageImageDeletion {
+extension Storage: StorageImageSateDeletion {
     func remove(state: LocalImageState, completion: @escaping () -> Void) {
         perform { context in
             do {

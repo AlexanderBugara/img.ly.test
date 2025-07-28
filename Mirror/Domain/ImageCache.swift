@@ -27,4 +27,3 @@ protocol ImageCache {
         completion: @escaping (Result<String, ImageSavingError>) -> Void)
 }
 
-
