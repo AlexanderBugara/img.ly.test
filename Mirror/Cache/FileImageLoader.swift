@@ -25,7 +25,7 @@ struct FileImageLoader: ImageCache {
 
 extension FileImageLoader: ImageLoading {
     func load(state: MirrorEditState, completion: @escaping (Result<MirrorImage, ImageStateLoadingError>) -> Void) {
-        guard let type = UTType("jpg") else {
+        guard let type = UTType("jpeg") else {
             completion(.failure(.loadingError))
             return
         }

@@ -25,7 +25,14 @@ struct MirrorApp: App {
                 ) { result in
                     dismiss(result)
                 }
-            })
+            }, imageWithStageLoader: ImageLoaderInteractor(
+                stateLoader: LocalImageStateLoader(
+                    storage: storage
+                ),
+                stateRemover: LocalImageStateLoader(
+                    storage: storage
+                ),
+                imageLoader: FileImageLoader()))
         }
     }
 }

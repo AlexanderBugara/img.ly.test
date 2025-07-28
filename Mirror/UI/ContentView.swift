@@ -58,7 +58,9 @@ struct ContentView: View {
         .onAppear {
             imageWithStageLoader.loadLatest { result in
                 switch result {
-                case let .success(imageWithStage): break
+                case let .success(imageWithStage):
+                    
+                    break
                 case let .failure(error): break
                 }
             }
