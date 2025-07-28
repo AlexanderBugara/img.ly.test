@@ -23,10 +23,12 @@ struct LocalImageStateLoader: ImageStateCache {
 extension LocalImageStateLoader: ImageStateLoading {
     func load(completion: @escaping (Result<MirrorEditState, ImageStateLoadingError>) -> Void) {
         storage.latest { state in
-            if let state = state {
-                completion(.success(MirrorEditState(id: state.id, JSON: state.JSON)))
-            } else {
-                completion(.failure(.loadingError))
+            DispatchQueue.main.async {
+                if let state = state {
+                    completion(.success(MirrorEditState(id: state.id, JSON: state.JSON)))
+                } else {
+                    completion(.failure(.loadingError))
+                }
             }
         }
     }

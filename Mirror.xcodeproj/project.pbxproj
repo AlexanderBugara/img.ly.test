@@ -126,12 +126,12 @@
 		C8A811282E36215B0066E0E5 /* Mirror */ = {
 			isa = PBXGroup;
 			children = (
+				C8A811292E36215B0066E0E5 /* MirrorApp.swift */,
 				C8E77EF92E36B46500004C03 /* Composers */,
 				C8E77EF62E369B8E00004C03 /* Decorators */,
 				C8E6F51A2E36848C00A5015A /* Cache */,
 				C8E6F5192E36842600A5015A /* UI */,
 				C8E6F5162E36818500A5015A /* Domain */,
-				C8A811292E36215B0066E0E5 /* MirrorApp.swift */,
 				C8A8112D2E36215C0066E0E5 /* Assets.xcassets */,
 				C8A8112F2E36215C0066E0E5 /* Preview Content */,
 			);

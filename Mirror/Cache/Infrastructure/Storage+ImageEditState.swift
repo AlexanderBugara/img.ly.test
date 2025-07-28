@@ -27,14 +27,16 @@ protocol StorageImageSateDeletion {
 extension Storage: StorageImageChangingStateSaving {
     func save(state: LocalImageState, completion: @escaping () -> Void) {
         perform { context in
-            _ = Result {
+            do {
                 let imageEntity = try ImageEntity.newUniqueInstance(by: state.id, in: context)
                 imageEntity.resourseID = state.id
                 imageEntity.json = state.JSON
                 imageEntity.timestamp = Date()
                 try context.save()
+                completion()
+            } catch {
+                completion()
             }
-            completion()
         }
     }
 }
