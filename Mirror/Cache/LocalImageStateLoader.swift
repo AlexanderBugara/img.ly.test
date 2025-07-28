@@ -8,8 +8,10 @@
 import Foundation
 
 struct LocalImageStateLoader: ImageStateCache {
-    let storage: StorageImageChangingStateSaving & StorageImageSateLoading & StorageImageSateDeletion
-    
+    private let storage: StorageImageChangingStateSaving & StorageImageSateLoading & StorageImageSateDeletion
+    init(storage: StorageImageChangingStateSaving & StorageImageSateLoading & StorageImageSateDeletion) {
+        self.storage = storage
+    }
     func save(state: MirrorEditState,
               completion: @escaping (Result<Void, ImageStateSavingError>) -> Void) {
         storage.save(state: LocalImageState(JSON: state.JSON, id: state.id), completion: {
