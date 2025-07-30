@@ -6,12 +6,6 @@
 //
 
 import Foundation
-//
-//  ImgStateLocalLoaderMainThreadDecorator.swift
-//  Mirror
-//
-//  Created by Oleksandr Buhara on 7/30/25.
-//
 
 struct ImageSaveComposer {
     private init() {}

@@ -23,10 +23,13 @@ struct MirrorApp: App {
                     ) { result in
                         dismiss(result)
                     }
-                }, editView: { images, showEditor  in
-                    EditCachedImagesView(images: images, onEdit: { image in
+                }, editView: { images, showEditor, close   in
+                    EditCachedImagesView(
+                        images: images,
+                        imageRemover: ImageRemoverComposer.compose(storage),
+                        onEdit: { image in
                         showEditor(image)
-                    })
+                        }, close: close)
                 })
         }
     }

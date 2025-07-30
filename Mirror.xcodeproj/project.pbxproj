@@ -38,6 +38,8 @@
 		C8E77F122E3A9BC800004C03 /* ImgStateLocalLoaderMainThreadDecorator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F112E3A9BC800004C03 /* ImgStateLocalLoaderMainThreadDecorator.swift */; };
 		C8E77F142E3A9BED00004C03 /* ImgStateLocalSaverMainThreadDecorator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F132E3A9BED00004C03 /* ImgStateLocalSaverMainThreadDecorator.swift */; };
 		C8E77F162E3A9BFB00004C03 /* ImgStateLocalRemoverMainThreadDecorator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F152E3A9BFB00004C03 /* ImgStateLocalRemoverMainThreadDecorator.swift */; };
+		C8E77F182E3AB99F00004C03 /* ImageStateRemoveFileRemoveDecorator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F172E3AB99F00004C03 /* ImageStateRemoveFileRemoveDecorator.swift */; };
+		C8E77F1A2E3ABB8200004C03 /* ImageRemoverComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F192E3ABB8200004C03 /* ImageRemoverComposer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -91,6 +93,8 @@
 		C8E77F112E3A9BC800004C03 /* ImgStateLocalLoaderMainThreadDecorator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImgStateLocalLoaderMainThreadDecorator.swift; sourceTree = "<group>"; };
 		C8E77F132E3A9BED00004C03 /* ImgStateLocalSaverMainThreadDecorator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImgStateLocalSaverMainThreadDecorator.swift; sourceTree = "<group>"; };
 		C8E77F152E3A9BFB00004C03 /* ImgStateLocalRemoverMainThreadDecorator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImgStateLocalRemoverMainThreadDecorator.swift; sourceTree = "<group>"; };
+		C8E77F172E3AB99F00004C03 /* ImageStateRemoveFileRemoveDecorator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStateRemoveFileRemoveDecorator.swift; sourceTree = "<group>"; };
+		C8E77F192E3ABB8200004C03 /* ImageRemoverComposer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageRemoverComposer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -234,8 +238,12 @@
 		C8E77EF62E369B8E00004C03 /* Decorators */ = {
 			isa = PBXGroup;
 			children = (
+				C8E77F112E3A9BC800004C03 /* ImgStateLocalLoaderMainThreadDecorator.swift */,
+				C8E77F132E3A9BED00004C03 /* ImgStateLocalSaverMainThreadDecorator.swift */,
+				C8E77F152E3A9BFB00004C03 /* ImgStateLocalRemoverMainThreadDecorator.swift */,
 				C8E77EF72E369BC700004C03 /* SaveImageCacheStateDecorator.swift */,
 				C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */,
+				C8E77F172E3AB99F00004C03 /* ImageStateRemoveFileRemoveDecorator.swift */,
 			);
 			path = Decorators;
 			sourceTree = "<group>";
@@ -243,11 +251,9 @@
 		C8E77EF92E36B46500004C03 /* Composers */ = {
 			isa = PBXGroup;
 			children = (
+				C8E77F192E3ABB8200004C03 /* ImageRemoverComposer.swift */,
 				C8E77EFA2E36B48500004C03 /* ImageSaveComposer.swift */,
 				C8E77F042E382F5200004C03 /* ImageLoaderComposer.swift */,
-				C8E77F112E3A9BC800004C03 /* ImgStateLocalLoaderMainThreadDecorator.swift */,
-				C8E77F132E3A9BED00004C03 /* ImgStateLocalSaverMainThreadDecorator.swift */,
-				C8E77F152E3A9BFB00004C03 /* ImgStateLocalRemoverMainThreadDecorator.swift */,
 			);
 			path = Composers;
 			sourceTree = "<group>";
@@ -413,10 +419,12 @@
 				C8E77F072E3A404700004C03 /* EditCachedImagesView.swift in Sources */,
 				C8E77F102E3A91F000004C03 /* Mainview.swift in Sources */,
 				C8E77F122E3A9BC800004C03 /* ImgStateLocalLoaderMainThreadDecorator.swift in Sources */,
+				C8E77F182E3AB99F00004C03 /* ImageStateRemoveFileRemoveDecorator.swift in Sources */,
 				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,
 				C8E6F51C2E36870000A5015A /* Storage+ImageEditState.swift in Sources */,
 				C8E77F142E3A9BED00004C03 /* ImgStateLocalSaverMainThreadDecorator.swift in Sources */,
 				C8E77F032E36F19400004C03 /* ImageLoaderInteractor.swift in Sources */,
+				C8E77F1A2E3ABB8200004C03 /* ImageRemoverComposer.swift in Sources */,
 				C8A811362E36215C0066E0E5 /* Mirror.xcdatamodeld in Sources */,
 				C8A8112A2E36215B0066E0E5 /* MirrorApp.swift in Sources */,
 				C8E6F5182E36819600A5015A /* ImageCache.swift in Sources */,

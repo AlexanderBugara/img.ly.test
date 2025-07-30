@@ -8,13 +8,18 @@
 import SwiftUI
 
 struct EditCachedImagesView: View {
-    @State var viewModel: EditCachedViewModel
+    @StateObject var viewModel: EditCachedViewModel
     @State private var selectedIndex: Int? = nil
     
-    init(images: [StateWithImage], onEdit: @escaping (StateWithImage) -> Void) {
-        self.viewModel = EditCachedViewModel(
+    init(images: [StateWithImage], 
+         imageRemover: ImageStateRemoving,
+         onEdit: @escaping (StateWithImage) -> Void,
+         close: @escaping () -> Void) {
+        self._viewModel = StateObject(wrappedValue: EditCachedViewModel(
+            imageRemover: imageRemover,
             images: images,
-            onEdit: onEdit)
+            onEdit: onEdit, 
+            close: close))
     }
     
     let columns = [

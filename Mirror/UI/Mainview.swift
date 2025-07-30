@@ -14,13 +14,14 @@ struct Mainview: View {
     
     
     let photoEditorView: (PhotoEditorItem?, _ dissmiss: @escaping (Result<UIImage?, ImageEditorError>) -> Void) -> IamageEditorContainerView
-    let editView: ([StateWithImage], _ showEditor: @escaping (StateWithImage) -> Void) -> EditCachedImagesView
+    let editView: ([StateWithImage], _ showEditor: @escaping (StateWithImage) -> Void,
+        _ close: @escaping () -> Void) -> EditCachedImagesView
     
     init(imagesWithStagesLoader: ImagesWithStatesLoading,
         image: UIImage? = nil,
         editimage: UIImage? = nil,
         photoEditorView: @escaping (PhotoEditorItem?, _: @escaping (Result<UIImage?, ImageEditorError>) -> Void) -> IamageEditorContainerView,
-         editView: @escaping ([StateWithImage], _ showEditor: @escaping (StateWithImage) -> Void) -> EditCachedImagesView) {
+         editView: @escaping ([StateWithImage], _ showEditor: @escaping (StateWithImage) -> Void, _ close: @escaping () -> Void) -> EditCachedImagesView) {
         self.image = image
         self.editimage = editimage
         self._viewModel = StateObject(
@@ -75,6 +76,8 @@ struct Mainview: View {
             editView(viewModel.images ?? [], { image in
                 viewModel.showEditedCache = false
                 viewModel.presentPhotoEditor(.restore(image))
+            }, {
+                viewModel.showEditedCache = false
             })
         }
         .onAppear {

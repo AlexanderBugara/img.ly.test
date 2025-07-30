@@ -101,6 +101,7 @@ extension FileImageLoader: ImageFileRemoving {
         
         removeIfExist(url: sourceLocalURL)
         removeIfExist(url: modifiedLocalURL)
+        completion(.success(()))
     }
     
     private func removeIfExist(url: URL) {
