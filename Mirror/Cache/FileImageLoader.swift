@@ -18,38 +18,68 @@ struct FileImageLoader: FileImageCach {
     
     func save(image: MirrorImage,
               completion: @escaping (Result<Void, ImageSavingError>) -> Void) {
-        guard let fileName = image.fileName, let type = image.fileType else {
+        guard let fileName = image.fileName else {
             completion(.failure(.savingImageFailed))
             return
         }
-        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+        guard
+            let sourceLocalURL = sourceLocalPath(id: fileName),
+            let modifiedLocalURL = modifiedLocalPath(id: fileName) else {
             completion(.failure(.savingImageFailed))
             return
         }
-        let sanitized = fileName.replacingOccurrences(of: "/", with: "_")
-        let localURL = documentsDirectory.appendingPathComponent(sanitized, conformingTo: type)
-        if FileManager.default.fileExists(atPath: localURL.path) {
-          try? FileManager.default.removeItem(at: localURL)
-        }
+        
+        removeIfExist(url: sourceLocalURL)
+        removeIfExist(url: modifiedLocalURL)
 
-        try? image.image.write(to: localURL)
+        try? image.image.write(to: modifiedLocalURL)
+        try? image.source?.write(to: sourceLocalURL)
         completion(.success(()))
     }
 }
 
 extension FileImageLoader: ImageLoading {
     func load(state: MirrorEditState, completion: @escaping (Result<MirrorImage, ImageStateLoadingError>) -> Void) {
-        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+        guard
+            let sourceLocalURL = sourceLocalPath(id: state.id),
+            let modifiedLocalURL = modifiedLocalPath(id: state.id) else {
             completion(.failure(.loadingError))
             return
         }
-        let sanitized = state.id.replacingOccurrences(of: "/", with: "_")
-        let localURL = documentsDirectory.appendingPathComponent(sanitized, conformingTo: UTType.jpeg)
-        if let image = try? Data(contentsOf: localURL)  {
-            completion(.success(MirrorImage(fileType: UTType.jpeg, fileName: state.id, image: image, serialized: nil)))
+        
+        if let source = try? Data(contentsOf: sourceLocalURL),
+        let modified = try? Data(contentsOf: modifiedLocalURL) {
+            completion(.success(
+                MirrorImage(
+                    fileType: UTType.jpeg,
+                    fileName: state.id,
+                    image: modified,
+                    serialized: nil,
+                    source: source)))
         } else {
             completion(.failure(.loadingError))
         }
+    }
+}
+extension FileImageLoader {
+    func modifiedLocalPath(id: String) -> URL? {
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return nil
+        }
+        let sanitized = id.replacingOccurrences(of: "/", with: "_")
+        let modified = sanitized + "modify"
+
+        let localModifyURL = documentsDirectory.appendingPathComponent(modified, conformingTo: UTType.jpeg)
+        return localModifyURL
+    }
+    
+    func sourceLocalPath(id: String) -> URL? {
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return nil
+        }
+        let sanitized = id.replacingOccurrences(of: "/", with: "_")
+        let localModifyURL = documentsDirectory.appendingPathComponent(sanitized, conformingTo: UTType.jpeg)
+        return localModifyURL
     }
 }
 
@@ -62,19 +92,20 @@ protocol ImageFileRemoving {
 
 extension FileImageLoader: ImageFileRemoving {
     func remove(state: MirrorEditState, completion: @escaping (Result<Void, ImageFileRemovingError>) -> Void) {
-        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+        guard
+            let sourceLocalURL = sourceLocalPath(id: state.id),
+            let modifiedLocalURL = modifiedLocalPath(id: state.id) else {
             completion(.failure(.removeFileError))
             return
         }
-        let sanitized = state.id.replacingOccurrences(of: "/", with: "_")
-        let localURL = documentsDirectory.appendingPathComponent(sanitized, conformingTo: UTType.jpeg)
-        if FileManager.default.fileExists(atPath: localURL.path) {
-            do {
-                try FileManager.default.removeItem(at: localURL)
-                completion(.success(()))
-            } catch {
-                completion(.failure(.removeFileError))
-            }
+        
+        removeIfExist(url: sourceLocalURL)
+        removeIfExist(url: modifiedLocalURL)
+    }
+    
+    private func removeIfExist(url: URL) {
+        if FileManager.default.fileExists(atPath: url.path) {
+            try? FileManager.default.removeItem(at: url)
         }
     }
 }

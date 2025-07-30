@@ -25,7 +25,8 @@ struct SaveImageCompositor: ImageCache {
                     fileType: image.fileType,
                     fileName: id,
                     image: image.image,
-                    serialized: image.serialized), completion: { result in
+                    serialized: image.serialized, 
+                    source: image.source), completion: { result in
                         switch result {
                         case .success: completion(.success(id))
                         case let .failure(error): completion(.failure(error))

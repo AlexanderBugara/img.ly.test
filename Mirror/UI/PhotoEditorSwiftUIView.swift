@@ -35,7 +35,7 @@ struct IamageEditorContainerView: View {
                     ErrorView()
                 }
             case let .restore(compoundState):
-                if let image = UIImage(data: compoundState.image.image),
+                if let image = UIImage(data: compoundState.image.source ?? compoundState.image.image),
                     let data = compoundState.state.JSON.data(using: .utf8) {
                     EditorView(
                         editModel: ImglyKit.PhotoEditModel(
@@ -82,35 +82,24 @@ struct EditorView: View {
                     includeImageData: false,
                     assetCatalog: AssetCatalog())
                 
+                guard let imageData = image.jpegData(compressionQuality: 1.0) else {
+                    return
+                }
                 
                 imageSaveInteractor.save(
                     image: MirrorImage(
                         fileType: type,
                         fileName: nil,
                         image: result.output.data,
-                        serialized: serialized
+                        serialized: serialized, 
+                        source: imageData
                     )
                 ) { savingResult in
                     switch savingResult {
-                    case let .success(id):
-                        guard let imageData = image.jpegData(compressionQuality: 1.0) else {
-                            return
-                        }
-                        fileCache.save(
-                            image: MirrorImage(
-                                fileType: type,
-                                fileName: id,
-                                image: imageData,
-                                serialized: serialized
-                            ), completion: { saveFileResult in
-                                switch saveFileResult {
-                                case .success:
-                                    dismissAction(
-                                        .success(UIImage(
-                                            data: result.output.data)))
-                                case .failure: break
-                                }
-                            })
+                    case .success:
+                        dismissAction(
+                            .success(UIImage(
+                                data: result.output.data)))
                     case .failure: break
                     }
                 }

@@ -19,6 +19,7 @@ struct MirrorImage {
     let fileName: String?
     let image: Data
     let serialized: Data?
+    let source: Data?
 }
 
 protocol ImageCache {
