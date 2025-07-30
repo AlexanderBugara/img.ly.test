@@ -1,5 +1,5 @@
 //
-//  AlertCachedView.swift
+//  EditCachedImagesView.swift
 //  Mirror
 //
 //  Created by Oleksandr Buhara on 7/30/25.
@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct AlertCachedView: View {
-    @State var viewModel: AlertCachedViewModel
+struct EditCachedImagesView: View {
+    @State var viewModel: EditCachedViewModel
     @State private var selectedIndex: Int? = nil
     
     init(images: [StateWithImage]) {
-        self.viewModel = AlertCachedViewModel(images: images)
+        self.viewModel = EditCachedViewModel(images: images)
     }
     
     let columns = [

@@ -30,8 +30,8 @@
 		C8E77F012E36E56E00004C03 /* SaveImageCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */; };
 		C8E77F032E36F19400004C03 /* ImageLoaderInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */; };
 		C8E77F052E382F5200004C03 /* ImageLoaderComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F042E382F5200004C03 /* ImageLoaderComposer.swift */; };
-		C8E77F072E3A404700004C03 /* AlertCachedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F062E3A404700004C03 /* AlertCachedView.swift */; };
-		C8E77F0A2E3A4CAB00004C03 /* AlertCachedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F092E3A4CAB00004C03 /* AlertCachedViewModel.swift */; };
+		C8E77F072E3A404700004C03 /* EditCachedImagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F062E3A404700004C03 /* EditCachedImagesView.swift */; };
+		C8E77F0A2E3A4CAB00004C03 /* EditCachedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F092E3A4CAB00004C03 /* EditCachedViewModel.swift */; };
 		C8E77F0C2E3A4CC900004C03 /* ConentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F0B2E3A4CC900004C03 /* ConentViewModel.swift */; };
 		C8E77F0E2E3A4CFE00004C03 /* PhotoEditorItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E77F0D2E3A4CFE00004C03 /* PhotoEditorItem.swift */; };
 /* End PBXBuildFile section */
@@ -79,8 +79,8 @@
 		C8E77F002E36E56E00004C03 /* SaveImageCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveImageCompositor.swift; sourceTree = "<group>"; };
 		C8E77F022E36F19400004C03 /* ImageLoaderInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoaderInteractor.swift; sourceTree = "<group>"; };
 		C8E77F042E382F5200004C03 /* ImageLoaderComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoaderComposer.swift; sourceTree = "<group>"; };
-		C8E77F062E3A404700004C03 /* AlertCachedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertCachedView.swift; sourceTree = "<group>"; };
-		C8E77F092E3A4CAB00004C03 /* AlertCachedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertCachedViewModel.swift; sourceTree = "<group>"; };
+		C8E77F062E3A404700004C03 /* EditCachedImagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCachedImagesView.swift; sourceTree = "<group>"; };
+		C8E77F092E3A4CAB00004C03 /* EditCachedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCachedViewModel.swift; sourceTree = "<group>"; };
 		C8E77F0B2E3A4CC900004C03 /* ConentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConentViewModel.swift; sourceTree = "<group>"; };
 		C8E77F0D2E3A4CFE00004C03 /* PhotoEditorItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditorItem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -195,7 +195,7 @@
 			children = (
 				C8E6F50E2E362C4300A5015A /* ImagePicker.swift */,
 				C8E6F5102E362FFB00A5015A /* PhotoEditorSwiftUIView.swift */,
-				C8E77F062E3A404700004C03 /* AlertCachedView.swift */,
+				C8E77F062E3A404700004C03 /* EditCachedImagesView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -243,7 +243,7 @@
 		C8E77F082E3A4C9900004C03 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
-				C8E77F092E3A4CAB00004C03 /* AlertCachedViewModel.swift */,
+				C8E77F092E3A4CAB00004C03 /* EditCachedViewModel.swift */,
 				C8E77F0B2E3A4CC900004C03 /* ConentViewModel.swift */,
 				C8E77F0D2E3A4CFE00004C03 /* PhotoEditorItem.swift */,
 			);
@@ -387,7 +387,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C8A811332E36215C0066E0E5 /* Storage.swift in Sources */,
-				C8E77F0A2E3A4CAB00004C03 /* AlertCachedViewModel.swift in Sources */,
+				C8E77F0A2E3A4CAB00004C03 /* EditCachedViewModel.swift in Sources */,
 				C8E77EFF2E36DED700004C03 /* FileImageLoader.swift in Sources */,
 				C8E6F5152E36816800A5015A /* ImageToLocalGalerySaver.swift in Sources */,
 				C8E77EF82E369BC700004C03 /* SaveImageCacheStateDecorator.swift in Sources */,
@@ -397,7 +397,7 @@
 				C8E77F052E382F5200004C03 /* ImageLoaderComposer.swift in Sources */,
 				C8E6F50F2E362C4300A5015A /* ImagePicker.swift in Sources */,
 				C8E77EFB2E36B48500004C03 /* ImageSaveComposer.swift in Sources */,
-				C8E77F072E3A404700004C03 /* AlertCachedView.swift in Sources */,
+				C8E77F072E3A404700004C03 /* EditCachedImagesView.swift in Sources */,
 				C8E6F5112E362FFB00A5015A /* PhotoEditorSwiftUIView.swift in Sources */,
 				C8E6F51C2E36870000A5015A /* Storage+ImageEditState.swift in Sources */,
 				C8E77F032E36F19400004C03 /* ImageLoaderInteractor.swift in Sources */,

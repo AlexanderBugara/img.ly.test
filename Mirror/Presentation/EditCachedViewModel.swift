@@ -1,5 +1,5 @@
 //
-//  AlertCachedViewModel.swift
+//  EditCachedViewModel.swift
 //  Mirror
 //
 //  Created by Oleksandr Buhara on 7/30/25.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-final class AlertCachedViewModel: ObservableObject {
+final class EditCachedViewModel: ObservableObject {
     @Published private var userChoice: String?
     @Published var images: [StateWithImage]
     
@@ -38,13 +38,22 @@ struct ContentView: View {
     
     
     let photoEditorView: (PhotoEditorItem?, _ dissmiss: @escaping (Result<UIImage?, ImageEditorError>) -> Void) -> IamageEditorContainerView
+    let editView: ([StateWithImage]) -> EditCachedImagesView
     
-    init(imagesWithStagesLoader: ImagesWithStatesLoading, image: UIImage? = nil, editimage: UIImage? = nil, photoEditorView: @escaping (PhotoEditorItem?, _: @escaping (Result<UIImage?, ImageEditorError>) -> Void) -> IamageEditorContainerView) {
+    init(imagesWithStagesLoader: ImagesWithStatesLoading,
+        image: UIImage? = nil,
+        editimage: UIImage? = nil,
+        photoEditorView: @escaping (PhotoEditorItem?, _: @escaping (Result<UIImage?, ImageEditorError>) -> Void) -> IamageEditorContainerView,
+         editView: @escaping ([StateWithImage]) -> EditCachedImagesView) {
         self.image = image
         self.editimage = editimage
-        self._viewModel = StateObject(wrappedValue: ConentViewModel(showPhotoEditor: false, imagesWithStagesLoader: imagesWithStagesLoader))
+        self._viewModel = StateObject(
+            wrappedValue: ConentViewModel(
+                showPhotoEditor: false,
+                imagesWithStagesLoader: imagesWithStagesLoader))
         
         self.photoEditorView = photoEditorView
+        self.editView = editView
     }
     
     var body: some View {
@@ -87,7 +96,7 @@ struct ContentView: View {
             }
         }
         .sheet(isPresented: $viewModel.showEditedCache) {
-            AlertCachedView(images: viewModel.images ?? [])
+            editView(viewModel.images ?? [])
         }
         .onAppear {
             viewModel.onAppear()
