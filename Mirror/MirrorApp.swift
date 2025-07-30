@@ -16,7 +16,7 @@ struct MirrorApp: App {
             ContentView(
                 imagesWithStagesLoader: ImageLoaderComposer.compose(storage),
                 photoEditorView: { item, dismiss  in
-                    PhotoEditorContainerView(
+                    IamageEditorContainerView(
                         editorItem: item,
                         imageSaveInteractor: ImageSaveComposer.compose(storage)
                     ) { result in

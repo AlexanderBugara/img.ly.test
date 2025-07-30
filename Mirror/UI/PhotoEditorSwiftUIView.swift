@@ -9,14 +9,14 @@ import SwiftUI
 import PhotoEditorSDK
 import ImglyKit
 
-enum PhotoEditorError: Error {
+enum ImageEditorError: Error {
     case unknownImageFormatError
     case didFail
 }
-struct PhotoEditorContainerView: View {
+struct IamageEditorContainerView: View {
     let editorItem: PhotoEditorItem?
     let imageSaveInteractor: ImageCache
-    let dismissAction: ((Result<UIImage?, PhotoEditorError>) -> Void)
+    let dismissAction: ((Result<UIImage?, ImageEditorError>) -> Void)
     
     var body: some View {
         if let editorItem = editorItem {
@@ -62,7 +62,7 @@ struct EditorView: View {
     let editModel: ImglyKit.PhotoEditModel?
     let image: UIImage
     let imageSaveInteractor: ImageCache
-    let dismissAction: ((Result<UIImage?, PhotoEditorError>) -> Void)
+    let dismissAction: ((Result<UIImage?, ImageEditorError>) -> Void)
     
     var body: some View {
         PhotoEditor(photo: Photo(image: image), photoEditModel: editModel)
