@@ -16,6 +16,8 @@ enum ImageEditorError: Error {
 struct IamageEditorContainerView: View {
     let editorItem: PhotoEditorItem?
     let imageSaveInteractor: ImageCache
+    let fileSaver: FileImageCach
+    
     let dismissAction: ((Result<UIImage?, ImageEditorError>) -> Void)
     
     var body: some View {
@@ -26,7 +28,8 @@ struct IamageEditorContainerView: View {
                     EditorView(
                         editModel: nil,
                         image: image,
-                        imageSaveInteractor: imageSaveInteractor,
+                        imageSaveInteractor: imageSaveInteractor, 
+                        fileCache: fileSaver,
                         dismissAction: dismissAction)
                 } else {
                     ErrorView()
@@ -40,7 +43,8 @@ struct IamageEditorContainerView: View {
                             referenceSize: nil,
                             assetCatalog: AssetCatalog()),
                         image: image,
-                        imageSaveInteractor: imageSaveInteractor,
+                        imageSaveInteractor: imageSaveInteractor, 
+                        fileCache: fileSaver,
                         dismissAction: dismissAction)
                 } else {
                     ErrorView()
@@ -62,6 +66,8 @@ struct EditorView: View {
     let editModel: ImglyKit.PhotoEditModel?
     let image: UIImage
     let imageSaveInteractor: ImageCache
+    let fileCache: FileImageCach
+    
     let dismissAction: ((Result<UIImage?, ImageEditorError>) -> Void)
     
     var body: some View {
@@ -76,6 +82,7 @@ struct EditorView: View {
                     includeImageData: false,
                     assetCatalog: AssetCatalog())
                 
+                
                 imageSaveInteractor.save(
                     image: MirrorImage(
                         fileType: type,
@@ -85,10 +92,25 @@ struct EditorView: View {
                     )
                 ) { savingResult in
                     switch savingResult {
-                    case .success:
-                        dismissAction(
-                            .success(UIImage(
-                                data: result.output.data)))
+                    case let .success(id):
+                        guard let imageData = image.jpegData(compressionQuality: 1.0) else {
+                            return
+                        }
+                        fileCache.save(
+                            image: MirrorImage(
+                                fileType: type,
+                                fileName: id,
+                                image: imageData,
+                                serialized: serialized
+                            ), completion: { saveFileResult in
+                                switch saveFileResult {
+                                case .success:
+                                    dismissAction(
+                                        .success(UIImage(
+                                            data: result.output.data)))
+                                case .failure: break
+                                }
+                            })
                     case .failure: break
                     }
                 }

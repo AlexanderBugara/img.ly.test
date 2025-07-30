@@ -18,7 +18,8 @@ struct MirrorApp: App {
                 photoEditorView: { item, dismiss  in
                     IamageEditorContainerView(
                         editorItem: item,
-                        imageSaveInteractor: ImageSaveComposer.compose(storage)
+                        imageSaveInteractor: ImageSaveComposer.compose(storage), 
+                        fileSaver: FileImageLoader()
                     ) { result in
                         dismiss(result)
                     }
