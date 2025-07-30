@@ -11,8 +11,10 @@ struct EditCachedImagesView: View {
     @State var viewModel: EditCachedViewModel
     @State private var selectedIndex: Int? = nil
     
-    init(images: [StateWithImage]) {
-        self.viewModel = EditCachedViewModel(images: images)
+    init(images: [StateWithImage], onEdit: @escaping (StateWithImage) -> Void) {
+        self.viewModel = EditCachedViewModel(
+            images: images,
+            onEdit: onEdit)
     }
     
     let columns = [

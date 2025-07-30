@@ -23,11 +23,17 @@ protocol ImagesWithStatesLoading {
 struct CacheLocalLoaderInteractor: ImagesWithStatesLoading {
     private let statesLoader: StatesLoading
     private let stateRemover: ImageStateRemoving
+    private let fileRemover: ImageFileRemoving
     private let imageLoader: ImageLoading
     
-    init(statesLoader: StatesLoading, stateRemover: ImageStateRemoving, imageLoader: ImageLoading) {
+    init(
+        statesLoader: StatesLoading,
+        stateRemover: ImageStateRemoving,
+        fileRemover: ImageFileRemoving,
+        imageLoader: ImageLoading) {
         self.statesLoader = statesLoader
         self.stateRemover = stateRemover
+        self.fileRemover = fileRemover
         self.imageLoader = imageLoader
     }
     
@@ -42,6 +48,7 @@ struct CacheLocalLoaderInteractor: ImagesWithStatesLoading {
                             acc.append(StateWithImage(state: state, image: image))
                         } else {
                             stateRemover.remove(state: state, completion: {_ in })
+                            fileRemover.remove(state: state, completion: {_ in })
                         }
                     }
                 }

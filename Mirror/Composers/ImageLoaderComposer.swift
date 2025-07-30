@@ -25,9 +25,6 @@ struct ImgStateLocalSaverMainThreadDecorator: ImageStateCache {
     }
 }
 
-
-
-
 struct ImgStateLocalRemoverMainThreadDecorator: ImageStateRemoving {
     private let decoratee: ImageStateRemoving
     init(decoratee: ImageStateRemoving) {
@@ -53,6 +50,7 @@ struct ImageLoaderComposer {
             statesLoader: ImgStateLocalLoaderMainThreadDecorator(
                 decoratee: ImgStateLocalLoader(storage: storage)),
             stateRemover: ImgStateLocalRemoverMainThreadDecorator(decoratee: ImgStateLocalLoader(storage: storage)),
+            fileRemover: FileImageLoader(),
             imageLoader: FileImageLoader())
     }
 }

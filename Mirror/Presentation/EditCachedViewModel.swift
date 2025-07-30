@@ -10,12 +10,14 @@ import SwiftUI
 final class EditCachedViewModel: ObservableObject {
     @Published private var userChoice: String?
     @Published var images: [StateWithImage]
-    
+    let onEdit: (StateWithImage) -> Void
     init(userChoice: String? = nil,
          showEditedCache: Bool = false,
-         images: [StateWithImage] = []) {
+         images: [StateWithImage] = [],
+         onEdit: @escaping (StateWithImage) -> Void) {
         self.userChoice = userChoice
         self.images = images
+        self.onEdit = onEdit
     }
     
     func set(_ images: [StateWithImage]) {
@@ -23,10 +25,17 @@ final class EditCachedViewModel: ObservableObject {
     }
     
     func editImage(at: Int) {
-        
+        guard at < images.count else {
+            return
+        }
+        onEdit(images[at])
     }
     
     func removeImage(at: Int) {
+        guard at < images.count else {
+            return
+        }
         
+        images.remove(at: at)
     }
 }

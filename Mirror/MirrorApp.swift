@@ -22,8 +22,10 @@ struct MirrorApp: App {
                     ) { result in
                         dismiss(result)
                     }
-                }, editView: { images in
-                    EditCachedImagesView(images: images)
+                }, editView: { images, showEditor  in
+                    EditCachedImagesView(images: images, onEdit: { image in
+                        showEditor(image)
+                    })
                 })
         }
     }
