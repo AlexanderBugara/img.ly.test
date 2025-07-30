@@ -1,5 +1,5 @@
 //
-//  ConentViewModel.swift
+//  MainViewModel.swift
 //  Mirror
 //
 //  Created by Oleksandr Buhara on 7/30/25.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-final class ConentViewModel: ObservableObject {
+final class MainViewModel: ObservableObject {
     @Published var showPhotoEditor: Bool
     @Published var showImagePicker: Bool
     @Published var showEditedCache: Bool

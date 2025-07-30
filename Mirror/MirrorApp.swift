@@ -13,7 +13,7 @@ struct MirrorApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView(
+            Mainview(
                 imagesWithStagesLoader: ImageLoaderComposer.compose(storage),
                 photoEditorView: { item, dismiss  in
                     IamageEditorContainerView(
