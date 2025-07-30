@@ -8,52 +8,63 @@
 import SwiftUI
 
 struct AlertCachedView: View {
-    @State private var showDialog = false
-    @State private var userChoice: String?
     @State var viewModel: AlertCachedViewModel
+    @State private var selectedIndex: Int? = nil
     
-    
-    init(
-        showDialog: Bool = false,
-        userChoice: String? = nil,
-        images: [StateWithImage]) {
-            self.showDialog = showDialog
-            self.userChoice = userChoice
-            self.viewModel = AlertCachedViewModel(images: images)
+    init(images: [StateWithImage]) {
+        self.viewModel = AlertCachedViewModel(images: images)
     }
     
     let columns = [
-            GridItem(.flexible()),
-            GridItem(.flexible()),
-            GridItem(.flexible())
-        ]
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
 
-    
     var body: some View {
         ScrollView {
-                    LazyVGrid(columns: columns, spacing: 16) {
-                        ForEach(viewModel.images.indices, id: \.self) { index in
-                            Image(uiImage: UIImage(data: viewModel.images[index].image.image) ?? UIImage())
-                                .resizable()
-                                .aspectRatio(contentMode: .fill)
-                                .frame(width: 100, height: 100)
-                                .clipped()
-                                .cornerRadius(8)
+            LazyVGrid(columns: columns, spacing: 16) {
+                ForEach(viewModel.images.indices, id: \.self) { index in
+                    Image(uiImage: UIImage(data: viewModel.images[index].image.image) ?? UIImage())
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 100, height: 100)
+                        .clipped()
+                        .cornerRadius(8)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(selectedIndex == index ? Color.blue : Color.clear, lineWidth: 3)
+                        )
+                        .onTapGesture {
+                            selectedIndex = selectedIndex == index ? nil : index
                         }
-                    }
-                    .padding()
                 }
-        VStack(spacing: 20) {
-        }
-        .confirmationDialog("Are you sure?", isPresented: $showDialog, titleVisibility: .visible) {
-            Button("Confirm") {
-                userChoice = "Confirmed"
             }
-            Button("Cancel", role: .cancel) {
-                userChoice = "Cancelled"
+            .padding()
+            if let index = selectedIndex {
+                HStack {
+                    Button(action: {
+                        viewModel.removeImage(at: index)
+                        selectedIndex = nil // Deselect after removing
+                    }) {
+                        Label("Remove", systemImage: "trash")
+                    }
+                    .foregroundColor(.red)
+
+                    Spacer()
+
+                    Button(action: {
+                        viewModel.editImage(at: index)
+                    }) {
+                        Label("Edit", systemImage: "pencil")
+                    }
+                }
+                .padding()
+                .background(Color(UIColor.systemGray6))
+                .cornerRadius(10)
+                .padding(.horizontal)
+                .transition(.move(edge: .bottom))
             }
-        }.onAppear {
-            print("count: \(viewModel.images.count)")
         }
     }
 }

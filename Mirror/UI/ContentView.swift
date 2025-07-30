@@ -74,6 +74,14 @@ final class AlertCachedViewModel: ObservableObject {
     func set(_ images: [StateWithImage]) {
         self.images.append(contentsOf: images)
     }
+    
+    func editImage(at: Int) {
+        
+    }
+    
+    func removeImage(at: Int) {
+        
+    }
 }
 
 struct ContentView: View {
