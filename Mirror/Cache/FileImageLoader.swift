@@ -8,10 +8,16 @@
 import Foundation
 import UniformTypeIdentifiers
 
-struct FileImageLoader: ImageCache {
+protocol FileImageCach {
+    func save(
+        image: MirrorImage,
+        completion: @escaping (Result<Void, ImageSavingError>) -> Void)
+}
+
+struct FileImageLoader: FileImageCach {
     
     func save(image: MirrorImage,
-              completion: @escaping (Result<String, ImageSavingError>) -> Void) {
+              completion: @escaping (Result<Void, ImageSavingError>) -> Void) {
         guard let fileName = image.fileName, let type = image.fileType else {
             completion(.failure(.savingImageFailed))
             return
@@ -27,6 +33,7 @@ struct FileImageLoader: ImageCache {
         }
 
         try? image.image.write(to: localURL)
+        completion(.success(()))
     }
 }
 

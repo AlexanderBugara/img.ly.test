@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/imgly/imglykit-sp.git",
       "state" : {
-        "revision" : "8fc99ac3fbb58edad7cdd65fffb349ea6d14d72b",
-        "version" : "11.10.2"
+        "revision" : "9aa28e2b7144b15ad1c4c83f8256299f68cbf97f",
+        "version" : "11.10.0"
       }
     },
     {
@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/imgly/pesdk-ios-build",
       "state" : {
-        "revision" : "36924be1e42962420e5c0d2dc49461a3ded87a94",
-        "version" : "11.10.2"
+        "revision" : "d8a1182642ae6f880ee9176a6ff36eb43db51f8d",
+        "version" : "11.10.0"
       }
     }
   ],

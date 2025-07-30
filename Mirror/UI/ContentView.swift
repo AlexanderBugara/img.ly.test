@@ -13,15 +13,23 @@ enum PhotoEditorItem {
 }
 
 final class ConentViewModel: ObservableObject {
-    @Published var showPhotoEditor: Bool = false
-    @Published var showImagePicker = false
-    let imageWithStageLoader: ImageWithStageLoading
+    @Published var showPhotoEditor: Bool
+    @Published var showImagePicker: Bool
+    @Published var showEditedCache: Bool
+    private(set) var images: [StateWithImage]?
+    
+    private let imagesWithStagesLoader: ImagesWithStatesLoading
     private(set) var editorItem: PhotoEditorItem?
     
-    init(showPhotoEditor: Bool, showImagePicker: Bool = false, imageWithStageLoader: ImageWithStageLoading) {
+    init(
+        showPhotoEditor: Bool,
+        showImagePicker: Bool = false,
+        showEditedCache: Bool = false,
+        imagesWithStagesLoader: ImagesWithStatesLoading) {
         self.showPhotoEditor = showPhotoEditor
         self.showImagePicker = showImagePicker
-        self.imageWithStageLoader = imageWithStageLoader
+        self.showEditedCache = showEditedCache
+        self.imagesWithStagesLoader = imagesWithStagesLoader
     }
     
     func pickImage() {
@@ -38,13 +46,33 @@ final class ConentViewModel: ObservableObject {
     }
     
     func onAppear() {
-        imageWithStageLoader.loadLatest { [unowned self] result in
+        imagesWithStagesLoader.loadAll { [unowned self] result in
             switch result {
-            case let .success(restoreItem):
-                self.presentPhotoEditor(.restore(restoreItem))
+            case let .success(restoreItems):
+                guard !restoreItems.isEmpty else {
+                    return
+                }
+                images = restoreItems
+                showEditedCache = true
             case .failure: break
             }
         }
+    }
+}
+
+final class AlertCachedViewModel: ObservableObject {
+    @Published private var userChoice: String?
+    @Published var images: [StateWithImage]
+    
+    init(userChoice: String? = nil, 
+         showEditedCache: Bool = false,
+         images: [StateWithImage] = []) {
+        self.userChoice = userChoice
+        self.images = images
+    }
+    
+    func set(_ images: [StateWithImage]) {
+        self.images.append(contentsOf: images)
     }
 }
 
@@ -53,12 +81,14 @@ struct ContentView: View {
     @State private var editimage: UIImage? = nil
     @StateObject private var viewModel: ConentViewModel
     
+    
     let photoEditorView: (PhotoEditorItem?, _ dissmiss: @escaping (Result<UIImage?, PhotoEditorError>) -> Void) -> PhotoEditorContainerView
     
-    init(imageWithStageLoader: ImageWithStageLoading, image: UIImage? = nil, editimage: UIImage? = nil, photoEditorView: @escaping (PhotoEditorItem?, _: @escaping (Result<UIImage?, PhotoEditorError>) -> Void) -> PhotoEditorContainerView) {
+    init(imagesWithStagesLoader: ImagesWithStatesLoading, image: UIImage? = nil, editimage: UIImage? = nil, photoEditorView: @escaping (PhotoEditorItem?, _: @escaping (Result<UIImage?, PhotoEditorError>) -> Void) -> PhotoEditorContainerView) {
         self.image = image
         self.editimage = editimage
-        self._viewModel = StateObject(wrappedValue: ConentViewModel(showPhotoEditor: false, imageWithStageLoader: imageWithStageLoader))
+        self._viewModel = StateObject(wrappedValue: ConentViewModel(showPhotoEditor: false, imagesWithStagesLoader: imagesWithStagesLoader))
+        
         self.photoEditorView = photoEditorView
     }
     
@@ -74,7 +104,7 @@ struct ContentView: View {
                 Text("No image selected")
                     .foregroundColor(.gray)
             }
-
+            
             Button("Pick Image") {
                 viewModel.pickImage()
             }
@@ -100,6 +130,9 @@ struct ContentView: View {
             if newImage != nil && newImage != editimage {
                 viewModel.presentPhotoEditor(.image(newImage))
             }
+        }
+        .sheet(isPresented: $viewModel.showEditedCache) {
+            AlertCachedView(images: viewModel.images ?? [])
         }
         .onAppear {
             viewModel.onAppear()

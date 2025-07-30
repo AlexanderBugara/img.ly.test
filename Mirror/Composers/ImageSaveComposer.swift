@@ -7,14 +7,32 @@
 
 import Foundation
 
+
+struct ImgStateLocalLoaderMainThreadDecorator: StatesLoading {
+    private let decoratee: StatesLoading
+    init(decoratee: StatesLoading) {
+        self.decoratee = decoratee
+    }
+    func loadLocal(completion: @escaping (Result<[MirrorEditState], ImageStateLoadingError>) -> Void) {
+        decoratee.loadLocal() { result in
+            if Thread.isMainThread {
+                completion(result)
+            } else {
+                DispatchQueue.main.async {
+                    completion(result)
+                }
+            }
+        }
+    }
+}
 struct ImageSaveComposer {
     private init() {}
     static func compose(_ storage: Storage) -> ImageCache {
         SaveImageCompositor(gallery: SaveImageCacheStateDecorator(
             decoratee: ImageToLocalGalerySaver(),
-            imageSteteCache: LocalImageStateLoader(
+            imageSteteCache: ImgStateLocalSaverMainThreadDecorator(decoratee: ImgStateLocalLoader(
                 storage: storage
-            ),
+            )),
             mapper: JSONMapper.map), fileCache: FileImageLoader())
         
     }

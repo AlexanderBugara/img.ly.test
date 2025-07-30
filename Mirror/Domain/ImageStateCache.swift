@@ -27,8 +27,12 @@ enum ImageStateLoadingError: Error {
     case empty
 }
 
-protocol ImageStateLoading {
-    func load(completion: @escaping (Result<MirrorEditState, ImageStateLoadingError>) -> Void)
+protocol StateLoading {
+    func loadLocal(completion: @escaping (Result<MirrorEditState, ImageStateLoadingError>) -> Void)
+}
+
+protocol StatesLoading {
+    func loadLocal(completion: @escaping (Result<[MirrorEditState], ImageStateLoadingError>) -> Void)
 }
 
 enum ImageStateRemovingError: Error {

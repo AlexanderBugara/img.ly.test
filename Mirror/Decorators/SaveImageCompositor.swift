@@ -9,9 +9,9 @@ import Foundation
 
 struct SaveImageCompositor: ImageCache {
     private let gallery: ImageCache
-    private let fileCache: ImageCache
+    private let fileCache: FileImageCach
     
-    init(gallery: ImageCache, fileCache: ImageCache) {
+    init(gallery: ImageCache, fileCache: FileImageCach) {
         self.gallery = gallery
         self.fileCache = fileCache
     }
@@ -25,7 +25,12 @@ struct SaveImageCompositor: ImageCache {
                     fileType: image.fileType,
                     fileName: id,
                     image: image.image,
-                    serialized: image.serialized), completion: completion)
+                    serialized: image.serialized), completion: { result in
+                        switch result {
+                        case .success: completion(.success(id))
+                        case let .failure(error): completion(.failure(error))
+                        }
+                    })
             case let .failure(error):
                 completion(.failure(error))
             }

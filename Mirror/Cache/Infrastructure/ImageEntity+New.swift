@@ -31,4 +31,13 @@ extension ImageEntity {
 
             return try context.fetch(request).first
     }
+    
+    static func all(in context: NSManagedObjectContext) throws -> [ImageEntity] {
+        let request = NSFetchRequest<ImageEntity>(entityName: entity().name!)
+            request.sortDescriptors = [
+                NSSortDescriptor(key: "timestamp", ascending: false)
+            ]
+            request.returnsObjectsAsFaults = false
+            return try context.fetch(request)
+    }
 }

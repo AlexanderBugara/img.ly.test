@@ -10,7 +10,7 @@ import Photos
 #if targetEnvironment(simulator)
 struct ImageToLocalGalerySaver: ImageCache {
     func save(image: MirrorImage, completion: @escaping (Result<String, ImageSavingError>) -> Void) {
-        completion(.success("any-id"))
+        completion(.success(UUID().uuidString))
     }
 }
 #else

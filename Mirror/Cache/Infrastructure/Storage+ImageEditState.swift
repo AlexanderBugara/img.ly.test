@@ -20,6 +20,10 @@ protocol StorageImageSateLoading {
     func latest(completion: @escaping (LocalImageState?) -> Void)
 }
 
+protocol StorageImageSatesLoading {
+    func all(completion: @escaping ([LocalImageState]) -> Void)
+}
+
 protocol StorageImageSateDeletion {
     func remove(state: LocalImageState, completion: @escaping () -> Void)
 }
@@ -72,6 +76,28 @@ extension Storage: StorageImageSateDeletion {
                 completion()
             } catch {
                 completion()
+            }
+        }
+    }
+}
+
+extension Storage: StorageImageSatesLoading {
+    func all(completion: @escaping ([LocalImageState]) -> Void) {
+        perform { context in
+            do {
+                let imageEntities = try ImageEntity.all(in: context)
+                
+                completion(imageEntities.compactMap {
+                    guard
+                        let json = $0.json,
+                        let id = $0.resourseID
+                    else {
+                        return nil
+                    }
+                    return LocalImageState(JSON: json, id: id)
+                })
+            } catch {
+                completion([])
             }
         }
     }
