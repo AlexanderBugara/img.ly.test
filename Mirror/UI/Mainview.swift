@@ -34,54 +34,66 @@ struct Mainview: View {
     }
     
     var body: some View {
-        VStack(spacing: 20) {
-            if let image = image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 300)
-                    .cornerRadius(10)
-            } else {
-                Text("No image selected")
-                    .foregroundColor(.gray)
-            }
-            
-            Button("Pick Image") {
-                viewModel.pickImage()
-            }
-            .padding()
-        }
-        .sheet(isPresented: $viewModel.showImagePicker) {
-            ImagePicker(selectedImage: $image)
-        }
-        .sheet(isPresented: $viewModel.showPhotoEditor) {
-            
-            photoEditorView(viewModel.editorItem) { result in
-                switch result {
-                case let .success(img):
-                    self.editimage = img
-                    self.image = img
-                case .failure:
-                    break
+        NavigationView {
+            VStack(spacing: 20) {
+                if let image = image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 300)
+                        .cornerRadius(10)
+                } else {
+                    Text("No image selected")
+                        .foregroundColor(.gray)
                 }
-                viewModel.dismissPhotoEditor()
+                
+                Button("Pick Image") {
+                    viewModel.pickImage()
+                }
+                .padding()
             }
-        }
-        .onChange(of: image) { newImage in
-            if newImage != nil && newImage != editimage {
-                viewModel.presentPhotoEditor(.image(newImage))
+            .navigationTitle("Image Mirror")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        viewModel.showEditedCache = true
+                    } label: {
+                        Image(systemName: "tray.full")
+                    }
+                }
             }
-        }
-        .sheet(isPresented: $viewModel.showEditedCache) {
-            editView(viewModel.images ?? [], { image in
-                viewModel.showEditedCache = false
-                viewModel.presentPhotoEditor(.restore(image))
-            }, {
-                viewModel.showEditedCache = false
-            })
-        }
-        .onAppear {
-            viewModel.onAppear()
+            .sheet(isPresented: $viewModel.showImagePicker) {
+                ImagePicker(selectedImage: $image)
+            }
+            .sheet(isPresented: $viewModel.showPhotoEditor) {
+                
+                photoEditorView(viewModel.editorItem) { result in
+                    switch result {
+                    case let .success(img):
+                        self.editimage = img
+                        self.image = img
+                    case .failure:
+                        break
+                    }
+                    viewModel.dismissPhotoEditor()
+                }
+            }
+            .onChange(of: image) { newImage in
+                if newImage != nil && newImage != editimage {
+                    viewModel.presentPhotoEditor(.image(newImage))
+                }
+            }
+            .sheet(isPresented: $viewModel.showEditedCache) {
+                editView(viewModel.images ?? [], { image in
+                    viewModel.showEditedCache = false
+                    viewModel.presentPhotoEditor(.restore(image))
+                }, {
+                    viewModel.showEditedCache = false
+                })
+            }
+            .onAppear {
+                viewModel.onAppear()
+            }
         }
     }
 }

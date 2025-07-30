@@ -32,7 +32,10 @@ final class MainViewModel: ObservableObject {
     }
     
     func dismissPhotoEditor() {
-        showPhotoEditor = false
+        updateCachedImages { [unowned self] in
+            self.showEditedCache = false
+            self.showPhotoEditor = false
+        }
     }
     
     func presentPhotoEditor(_ item: PhotoEditorItem) {
@@ -41,6 +44,12 @@ final class MainViewModel: ObservableObject {
     }
     
     func onAppear() {
+        updateCachedImages { [unowned self] in
+            self.showEditedCache = true
+        }
+    }
+    
+    private func updateCachedImages(completion: @escaping () -> Void) {
         imagesWithStagesLoader.loadAll { [unowned self] result in
             switch result {
             case let .success(restoreItems):
@@ -48,7 +57,7 @@ final class MainViewModel: ObservableObject {
                     return
                 }
                 images = restoreItems
-                showEditedCache = true
+                completion()
             case .failure: break
             }
         }
