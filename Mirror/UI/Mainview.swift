@@ -52,7 +52,7 @@ struct Mainview: View {
                 }
                 .padding()
             }
-            .navigationTitle("Image Mirror")
+            .navigationTitle("Memories")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
