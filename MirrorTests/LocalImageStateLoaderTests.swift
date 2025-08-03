@@ -12,13 +12,13 @@ final class LocalImageStateLoaderTests: XCTestCase {
 
     func test_save_RetreavedSaved() throws {
         let sut = makeSUT()
-        let initStete = MirrorEditState(id: "1", JSON: "any-json")
+        let initState = MirrorEditState(id: "1", JSON: "any-json")
         let exp = expectation(description: "wait")
-        sut.save(state: initStete) { result in
-            sut.load { result in
+        sut.save(state: initState) { result in
+            sut.loadLocal { result in
                 switch result {
                 case let .success(loadedState):
-                    XCTAssertEqual(loadedState, initStete)
+                    XCTAssertEqual(loadedState, initState)
                     exp.fulfill()
                 case .failure: XCTFail()
                 }
@@ -33,7 +33,7 @@ final class LocalImageStateLoaderTests: XCTestCase {
         sut.save(state: MirrorEditState(id: "1", JSON: "any-json-1")) { result in
             sut.save(state: MirrorEditState(id: "2", JSON: "any-json-2")) { result in
                 sut.save(state: MirrorEditState(id: "3", JSON: "any-json-3")) { result in
-                    sut.load { result in
+                    sut.loadLocal { result in
                         switch result {
                         case let .success(loadedState):
                             XCTAssertEqual(loadedState, MirrorEditState(id: "3", JSON: "any-json-3"))
@@ -47,9 +47,9 @@ final class LocalImageStateLoaderTests: XCTestCase {
         wait(for: [exp], timeout: 0.3)
     }
 
-    func makeSUT() -> LocalImageStateLoader {
+    func makeSUT() -> ImgStateLocalLoader {
         let storage = Storage(inMemory: true)
-        return LocalImageStateLoader(storage: storage)
+        return ImgStateLocalLoader(storage: storage)
     }
 }
 
